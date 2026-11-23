@@ -1,36 +1,196 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cerratins Tecnologia — Site institucional
 
-## Getting Started
+Site institucional da **Cerratins Tecnologia**, marca-mãe de tecnologia do Tocantins.  
+Conceito: **Cerrado + Tocantins** — “Tecnologia que nasce no Cerrado”.
 
-First, run the development server:
+Stack: **Next.js (App Router) · TypeScript · Tailwind CSS · Framer Motion**.
+
+---
+
+## Como rodar
 
 ```bash
+# 1. Instalar dependências
+npm install
+
+# 2. Copiar variáveis de ambiente
+cp .env.example .env.local
+
+# 3. Desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# 4. Build de produção
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm start` | Serve o build |
+| `npm run lint` | ESLint |
+| `npm run format` | Prettier (write) |
+| `npm run format:check` | Prettier (check) |
 
-## Learn More
+### Deploy (Vercel)
 
-To learn more about Next.js, take a look at the following resources:
+1. Conecte o repositório na Vercel.
+2. Configure as variáveis de `.env.example` no painel.
+3. Deploy automático a cada push.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Arquitetura
 
-## Deploy on Vercel
+```
+src/
+  app/                  # Rotas (App Router), API, SEO (sitemap/robots)
+  components/
+    layout/             # Header, Footer, Logo, shell
+    providers/          # ThemeProvider
+    sections/           # Seções da home (Hero, Serviços, Contato…)
+    ui/                 # Primitivos reutilizáveis (Button, Input…)
+  content/              # TODO o texto editável (fonte da verdade)
+  lib/
+    contact/            # Schema Zod + adapter de envio (console/resend)
+    seo.ts              # Metadata + JSON-LD
+    utils.ts            # cn(), WhatsApp URL, absoluteUrl
+  styles via app/globals.css  # Design tokens centralizados
+public/brand/           # SVGs oficiais da marca
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Princípios
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Conteúdo ≠ UI** — textos, menu, serviços, FAQ, depoimentos e redes ficam em `src/content/`. Componentes só renderizam.
+2. **Tokens centrais** — cores, raios, sombras e tipografia em `src/app/globals.css` (`:root` / `.dark` + `@theme`).
+3. **Componentes pequenos** — UI atômica + seções compostas + layout.
+4. **Contato desacoplado** — `src/lib/contact/send.ts` escolhe o provedor via `CONTACT_PROVIDER`.
+5. **Rotas prontas** — `/servicos`, `/cursos`, `/sobre`, `/contato`, `/blog` já existem (stubs ou formulário).
+
+---
+
+## Identidade visual
+
+Tokens alinhados ao pacote oficial de marca:
+
+| Token | Hex | Uso |
+| --- | --- | --- |
+| Verde Cerrado | `#0B3B34` | Primária (light) |
+| Carvão | `#071A17` | Fundo escuro |
+| Areia | `#F7F2E8` | Fundo claro |
+| Ouro do Jalapão | `#F5A623` | Destaque / CTA |
+| Terracota | `#E8571F` | Acento |
+| Névoa | `#BFD3C8` | Secundária |
+
+Tipografia (Google Fonts via `next/font`): **Sora** (títulos) + **Inter** (texto) + **JetBrains Mono** (detalhes técnicos).
+
+Logotipo: componente `<Logo />` em `src/components/layout/Logo.tsx`, assets em `public/brand/`.
+
+---
+
+## Como editar conteúdo
+
+| O quê | Onde |
+| --- | --- |
+| Nome, slogan, e-mail, WhatsApp | `src/content/site.ts` (+ `.env`) |
+| Menu / CTA do header | `src/content/navigation.ts` |
+| Hero | `src/content/hero.ts` |
+| Quem somos | `src/content/about.ts` |
+| Serviços | `src/content/services.ts` |
+| Processo | `src/content/process.ts` |
+| Diferenciais | `src/content/differentials.ts` |
+| Portfólio (placeholders) | `src/content/portfolio.ts` |
+| Depoimentos | `src/content/testimonials.ts` |
+| FAQ | `src/content/faq.ts` |
+| Contato (copy do form) | `src/content/contact.ts` |
+| Redes sociais | `src/content/social.ts` |
+
+Trocar um texto **não** exige abrir JSX de seção.
+
+---
+
+## Como adicionar um serviço
+
+1. Inclua um item em `src/content/services.ts` (`id`, `slug`, `title`, `description`, `highlights`, `href`, `icon`).
+2. Se precisar de ícone novo, estenda o union `icon` e o `switch` em `ServiceIcon.tsx`.
+3. A grade da home atualiza sozinha.
+
+## Como adicionar uma seção na home
+
+1. Crie `src/content/minha-secao.ts` com os dados.
+2. Crie `src/components/sections/MinhaSecao.tsx` usando `Section` + `SectionHeading` + `Reveal`.
+3. Importe em `src/components/sections/HomePage.tsx`.
+4. (Opcional) adicione âncora em `src/content/navigation.ts`.
+
+## Como adicionar uma página
+
+1. Crie `src/app/minha-rota/page.tsx`.
+2. Exporte `metadata` com `buildMetadata({ title, description, path })`.
+3. Linke no `footerNav` (ou `mainNav`) em `src/content/navigation.ts`.
+4. Inclua a rota em `src/app/sitemap.ts`.
+
+---
+
+## Formulário de contato
+
+- Frontend: `ContactForm` → `POST /api/contact`
+- Validação: Zod (`src/lib/contact/schema.ts`)
+- Envio: `src/lib/contact/send.ts`
+
+### Ser notificado nos envios
+
+**Opção rápida (recomendada):** [FormSubmit](https://formsubmit.co) — só o e-mail.
+
+```env
+CONTACT_PROVIDER=formsubmit
+CONTACT_TO_EMAIL=seu@email.com
+```
+
+No **primeiro** envio do formulário, o FormSubmit manda um e-mail de ativação — confirme o link. Depois disso, cada lead chega no inbox.
+
+**Alternativas:** [Web3Forms](https://web3forms.com) (`WEB3FORMS_ACCESS_KEY`) ou [Resend](https://resend.com).
+
+**Opcional:** webhook (Discord/Slack/Make) em `NOTIFY_WEBHOOK_URL`.
+
+Em desenvolvimento sem envio real: `CONTACT_PROVIDER=console`.
+
+---
+
+## SEO e acessibilidade
+
+- Metadata + Open Graph (`lib/seo.ts`)
+- `sitemap.xml` e `robots.txt`
+- JSON-LD `Organization`
+- Skip link, foco visível, `aria-*`, HTML semântico
+- `prefers-reduced-motion` respeitado (CSS + Framer Motion)
+
+---
+
+## Convenções de código
+
+- TypeScript estrito; nomes em inglês no código, **copy em pt-BR**.
+- Imports com alias `@/`.
+- Client components só quando necessário (`"use client"`).
+- Sem conteúdo hardcoded em JSX de seção.
+- Prettier + ESLint (Next core-web-vitals + prettier).
+
+---
+
+## Fases seguintes (já preparado)
+
+Ver lista no final da entrega / issues futuras:
+
+- Páginas completas de `/servicos`, `/cursos`, `/sobre`
+- Blog (MDX ou CMS)
+- Cases reais no portfólio
+- Depoimentos reais
+- Painel administrativo
+- Integrações (CRM, newsletter, analytics)
+- Área de cursos com matrícula
+
+A estrutura de pastas, rotas, content layer e adapter de contato já antecipam esse crescimento.

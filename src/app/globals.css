@@ -1,26 +1,268 @@
 @import "tailwindcss";
 
+/* -------------------------------------------------------------------------- */
+/* Cerrado Vivo — claro, luminoso, saturado (conforto + energia)              */
+/* -------------------------------------------------------------------------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-cerrado: #0f6b5c;
+  --brand-carvao: #14352f;
+  --brand-areia: #fff8ee;
+  --brand-ouro: #ff9f0a;
+  --brand-terracota: #ff4d1a;
+  --brand-nevoa: #5f8f82;
+  --brand-sol: #ffcc33;
+  --brand-ember: #ff7a2f;
+  --brand-folha: #1fa87a;
+  --brand-ceu: #e8f7f2;
+
+  /* Light = experiência principal (viva) */
+  --background: #fff8ee;
+  --foreground: #14352f;
+  --muted: #f0e6d6;
+  --muted-foreground: #4d6b63;
+  --card: #ffffff;
+  --card-foreground: #14352f;
+  --border: color-mix(in oklab, #0f6b5c 14%, transparent);
+  --ring: #ff9f0a;
+  --primary: #0f6b5c;
+  --primary-foreground: #fff8ee;
+  --accent: #ff4d1a;
+  --accent-foreground: #fff8ee;
+  --secondary: #dff3ec;
+  --secondary-foreground: #14352f;
+  --glow: color-mix(in oklab, #ff9f0a 32%, transparent);
+  --glow-strong: color-mix(in oklab, #ff4d1a 22%, transparent);
+  --glow-leaf: color-mix(in oklab, #1fa87a 20%, transparent);
+  --surface-elevated: #ffffff;
+  --grid-line: color-mix(in oklab, #0f6b5c 6%, transparent);
+  --panel: #ffffff;
+  --ink-soft: #4d6b63;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --duration-slow: 600ms;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 2rem;
+
+  --shadow-soft: 0 18px 50px color-mix(in oklab, #14352f 8%, transparent);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, #ff9f0a 28%, transparent),
+    0 16px 40px color-mix(in oklab, #ff4d1a 12%, transparent);
+}
+
+.dark {
+  /* Dark só como opção — ainda quente, não “morto” */
+  --background: #16332d;
+  --foreground: #fff8ee;
+  --muted: #1e4038;
+  --muted-foreground: #b7d4cb;
+  --card: #1e4038;
+  --card-foreground: #fff8ee;
+  --border: color-mix(in oklab, #b7d4cb 18%, transparent);
+  --ring: #ff9f0a;
+  --primary: #ff9f0a;
+  --primary-foreground: #14352f;
+  --accent: #ff4d1a;
+  --accent-foreground: #fff8ee;
+  --secondary: #244940;
+  --secondary-foreground: #fff8ee;
+  --glow: color-mix(in oklab, #ff9f0a 40%, transparent);
+  --glow-strong: color-mix(in oklab, #ff4d1a 30%, transparent);
+  --glow-leaf: color-mix(in oklab, #1fa87a 25%, transparent);
+  --surface-elevated: #244940;
+  --grid-line: color-mix(in oklab, #b7d4cb 10%, transparent);
+  --panel: #1e4038;
+  --ink-soft: #b7d4cb;
+
+  --shadow-soft: 0 20px 50px color-mix(in oklab, #000 25%, transparent);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, #ff9f0a 35%, transparent),
+    0 18px 48px color-mix(in oklab, #ff4d1a 20%, transparent);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-cerrado: var(--brand-cerrado);
+  --color-carvao: var(--brand-carvao);
+  --color-areia: var(--brand-areia);
+  --color-ouro: var(--brand-ouro);
+  --color-terracota: var(--brand-terracota);
+  --color-nevoa: var(--brand-nevoa);
+  --color-sol: var(--brand-sol);
+  --color-ember: var(--brand-ember);
+  --color-folha: var(--brand-folha);
+  --color-ceu: var(--brand-ceu);
+  --color-panel: var(--panel);
+  --color-ink-soft: var(--ink-soft);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-sora);
+  --font-mono: var(--font-jetbrains);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-glow: var(--shadow-glow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 85% 0%, var(--glow), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 0% 15%, var(--glow-leaf), transparent 50%),
+      radial-gradient(ellipse 40% 30% at 50% 100%, var(--glow-strong), transparent 55%),
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      72px 72px,
+      72px 72px;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      background-attachment: fixed;
+    }
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--brand-ouro) 45%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Padding vertical; horizontal fica no Container */
+  .section-pad {
+    @apply py-16 sm:py-20 md:py-28 lg:py-32;
+  }
+
+  .text-display {
+    font-size: clamp(2.25rem, 8vw + 0.5rem, 5.5rem);
+    line-height: 0.96;
+  }
+
+  .text-section {
+    font-size: clamp(1.75rem, 4.5vw + 0.6rem, 3.5rem);
+    line-height: 1.05;
+  }
+
+  .neon-line {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--brand-folha),
+      var(--brand-ouro),
+      var(--brand-terracota),
+      transparent
+    );
+  }
+
+  .sun-orb {
+    background: radial-gradient(
+      circle at center,
+      #fff6c8 0%,
+      var(--brand-sol) 18%,
+      var(--brand-ouro) 42%,
+      var(--brand-ember) 62%,
+      transparent 74%
+    );
+  }
+
+  .glass-panel {
+    @apply border border-border bg-panel/80 backdrop-blur-xl;
+  }
+
+  .tap-target {
+    @apply min-h-11 min-w-11;
+  }
+
+  .flow-pulse {
+    animation: flow-pulse 2.4s var(--ease-out-expo) infinite;
+  }
+
+  @keyframes flow-pulse {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
 }
