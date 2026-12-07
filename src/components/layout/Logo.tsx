@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { siteConfig } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -9,15 +10,32 @@ import { cn } from "@/lib/utils";
 type LogoProps = {
   className?: string;
   variant?: "horizontal" | "mark";
-  tone?: "auto" | "light" | "dark";
+  /**
+   * cream — mono branco (header escuro)
+   * light — colorido
+   * dark — negativo
+   * phase — troca com data-ui-scheme (footer)
+   * auto — tema do site
+   */
+  tone?: "auto" | "light" | "dark" | "cream" | "phase";
   href?: string;
   priority?: boolean;
 };
 
-/**
- * Componente de logotipo trocável.
- * Assets oficiais em /public/brand (pacote Cerratins v1.0).
- */
+function pickSrc(
+  variant: "horizontal" | "mark",
+  mode: "color" | "cream" | "negativo",
+) {
+  if (variant === "mark") {
+    return mode === "color"
+      ? "/brand/simbolo-color.svg"
+      : "/brand/simbolo-negativo.svg";
+  }
+  if (mode === "cream") return "/brand/logo-horizontal-mono-branco.svg";
+  if (mode === "negativo") return "/brand/logo-horizontal-negativo.svg";
+  return "/brand/logo-horizontal-color.svg";
+}
+
 export function Logo({
   className,
   variant = "horizontal",
@@ -26,17 +44,39 @@ export function Logo({
   priority = false,
 }: LogoProps) {
   const { theme } = useTheme();
-  const isDark = tone === "auto" ? theme === "dark" : tone === "dark";
+  const [uiScheme, setUiScheme] = useState<"light" | "dark">("light");
 
-  const src =
-    variant === "mark"
-      ? isDark
-        ? "/brand/simbolo-negativo.svg"
-        : "/brand/simbolo-color.svg"
-      : isDark
-        ? "/brand/logo-horizontal-negativo.svg"
-        : "/brand/logo-horizontal-color.svg";
+  useEffect(() => {
+    if (tone !== "phase") return;
+    const read = () => {
+      const s = document.documentElement.dataset.uiScheme;
+      setUiScheme(s === "dark" ? "dark" : "light");
+    };
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-ui-scheme"],
+    });
+    return () => mo.disconnect();
+  }, [tone]);
 
+  const mode: "color" | "cream" | "negativo" =
+    tone === "cream"
+      ? "cream"
+      : tone === "light"
+        ? "color"
+        : tone === "dark"
+          ? "negativo"
+          : tone === "phase"
+            ? uiScheme === "dark"
+              ? "cream"
+              : "color"
+            : theme === "dark"
+              ? "cream"
+              : "color";
+
+  const src = pickSrc(variant, mode);
   const width = variant === "mark" ? 40 : 168;
   const height = variant === "mark" ? 40 : 42;
 

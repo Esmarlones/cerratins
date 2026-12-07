@@ -16,7 +16,7 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-const STORAGE_KEY = "cerratins-theme-v2";
+const STORAGE_KEY = "cerratins-theme-v4";
 
 const listeners = new Set<() => void>();
 

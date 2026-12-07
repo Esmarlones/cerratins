@@ -4,8 +4,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import { heroContent } from "@/content/hero";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { HeroSystemCanvas } from "@/components/sections/HeroSystemCanvas";
 
+const ease = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * Hero sem cartão — tipografia solta sobre o céu, folga das árvores/serra.
+ */
 export function Hero() {
   const reduceMotion = useReducedMotion();
 
@@ -13,81 +17,103 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="relative flex min-h-[100svh] items-end overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32 md:items-center md:pb-28"
+      className="relative flex min-h-[100svh] items-start overflow-hidden pt-28 pb-[38vh] sm:items-center sm:pt-32 sm:pb-[36vh] lg:pb-[32vh]"
     >
-      <HeroSystemCanvas />
-
       <Container wide className="relative z-10">
-        <div className="max-w-2xl">
+        <div className="hero-copy max-w-3xl">
           <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-4 font-mono text-[11px] tracking-[0.24em] text-cerrado uppercase"
+            transition={{ duration: 0.55, delay: 0.35, ease }}
+            className="mb-6 font-mono text-[11px] tracking-[0.22em] text-[#3d4f44] uppercase"
           >
             {heroContent.eyebrow}
           </motion.p>
 
-          <motion.h1
+          <h1
             id="hero-title"
-            initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-[clamp(2.75rem,9vw,5.75rem)] leading-[0.92] font-semibold tracking-tight"
+            className="font-display text-display font-extrabold text-[#12372a]"
           >
-            <span className="bg-gradient-to-r from-folha via-cerrado to-terracota bg-clip-text text-transparent">
-              {heroContent.brand}
+            <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              <motion.span
+                className="inline-block"
+                initial={reduceMotion ? false : { y: "110%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 1.05, delay: 0.55, ease }}
+              >
+                {heroContent.brand}
+              </motion.span>
             </span>
-          </motion.h1>
+          </h1>
+
+          <div className="mt-6 max-w-xl overflow-hidden">
+            <motion.p
+              initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{ duration: 0.85, delay: 0.85, ease }}
+              className="font-display text-[clamp(1.4rem,3vw,2.15rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-balance text-[#12372a]"
+            >
+              {heroContent.title}
+            </motion.p>
+          </div>
 
           <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display mt-5 max-w-xl text-[clamp(1.25rem,2.8vw,1.85rem)] leading-snug font-semibold tracking-tight text-balance text-foreground"
-          >
-            {heroContent.title}
-          </motion.p>
-
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base"
+            transition={{ duration: 0.6, delay: 1.05, ease }}
+            className="mt-5 max-w-md text-base leading-relaxed text-[#3d4f44] sm:text-lg"
           >
             {heroContent.subtitle}
           </motion.p>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row"
+            transition={{ duration: 0.55, delay: 1.2, ease }}
+            className="mt-10"
           >
             <Button
               href={heroContent.primaryCta.href}
               size="lg"
-              variant="accent"
+              variant="primary"
               className="w-full sm:w-auto"
             >
               {heroContent.primaryCta.label}
-            </Button>
-            <Button
-              href={heroContent.secondaryCta.href}
-              size="lg"
-              variant="outline"
-              className="w-full sm:w-auto"
-            >
-              {heroContent.secondaryCta.label}
             </Button>
           </motion.div>
         </div>
       </Container>
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent"
-      />
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.7, delay: 1.45, ease }}
+        className="pointer-events-none absolute inset-x-0 bottom-[max(1.5rem,8vh)] z-10 flex justify-center"
+      >
+        <a
+          href="#servicos"
+          className="scroll-hint pointer-events-auto inline-flex flex-col items-center gap-2 rounded-md px-4 py-2.5"
+          aria-label={heroContent.scrollHint}
+        >
+          <span className="font-mono text-[10px] tracking-[0.2em] text-[#f6f1e7] uppercase">
+            {heroContent.scrollHint}
+          </span>
+          <span
+            aria-hidden
+            className={`text-[#f6f1e7] ${reduceMotion ? "" : "scroll-hint-bounce"}`}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M3 6.5 8 11.5 13 6.5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </a>
+      </motion.div>
     </section>
   );
 }

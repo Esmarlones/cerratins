@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  motion,
   useInView,
   useMotionValue,
   useReducedMotion,
@@ -11,6 +10,7 @@ import {
 import { impactMetrics, impactSection } from "@/content/impact";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
 
 function AnimatedValue({
@@ -52,48 +52,28 @@ function AnimatedValue({
 
 export function Impact() {
   return (
-    <Section
-      id={impactSection.id}
-      ariaLabelledBy="impact-title"
-      fullBleed
-      className="section-pad"
-    >
-      <Container wide>
-        <Reveal>
-          <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-cerrado uppercase sm:mb-4 sm:gap-3 sm:text-[11px] sm:tracking-[0.28em]">
-            <span
-              aria-hidden
-              className="h-px w-6 bg-gradient-to-r from-folha via-ouro to-terracota sm:w-8"
-            />
-            {impactSection.eyebrow}
-          </p>
-          <h2
-            id="impact-title"
-            className="font-display text-section max-w-3xl font-semibold tracking-tight text-balance"
-          >
-            {impactSection.title}
-          </h2>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:mt-5 sm:text-base">
-            {impactSection.lead}
-          </p>
+    <Section id={impactSection.id} ariaLabelledBy="impact-title" fullBleed>
+      <Container wide className="section-pad">
+        <Reveal variant="emerge">
+          <SectionHeading
+            eyebrow={impactSection.eyebrow}
+            title={impactSection.title}
+            lead={impactSection.lead}
+            titleId="impact-title"
+            large
+          />
         </Reveal>
 
-        <ul className="mt-10 grid gap-6 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {impactMetrics.map((metric, index) => (
-            <Reveal key={metric.id} as="li" delay={0.06 * index}>
-              <motion.div
-                className="relative border-t border-ouro/40 pt-5"
-                whileHover={{ y: -2 }}
-                transition={{ duration: 0.25 }}
-              >
-                <p className="font-display text-4xl font-semibold tracking-tight text-cerrado sm:text-5xl">
+            <Reveal key={metric.id} as="li" delay={0.05 * index} variant="glow">
+              <div className="read-surface h-full rounded-md px-5 py-6">
+                <p className="font-display text-5xl font-bold tracking-tight text-foreground sm:text-6xl">
                   <AnimatedValue value={metric.value} suffix={metric.suffix} />
                 </p>
-                <p className="mt-3 font-medium">{metric.label}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {metric.detail}
-                </p>
-              </motion.div>
+                <p className="mt-4 font-medium text-foreground">{metric.label}</p>
+                <p className="mt-1 text-sm text-nevoa">{metric.detail}</p>
+              </div>
             </Reveal>
           ))}
         </ul>

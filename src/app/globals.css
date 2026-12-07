@@ -1,86 +1,114 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/* Cerrado Vivo — claro, luminoso, saturado (conforto + energia)              */
+/* Cerratins — areia, verde-cerrado, capim-dourado, terracota                 */
 /* -------------------------------------------------------------------------- */
 
-:root {
-  --brand-cerrado: #0f6b5c;
-  --brand-carvao: #14352f;
-  --brand-areia: #fff8ee;
-  --brand-ouro: #ff9f0a;
-  --brand-terracota: #ff4d1a;
-  --brand-nevoa: #5f8f82;
-  --brand-sol: #ffcc33;
-  --brand-ember: #ff7a2f;
-  --brand-folha: #1fa87a;
-  --brand-ceu: #e8f7f2;
+@property --foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #12372a;
+}
+@property --background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f7f2e8;
+}
+@property --nevoa {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4a5548;
+}
+@property --dourado {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c8932b;
+}
+@property --verde {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #12372a;
+}
 
-  /* Light = experiência principal (viva) */
-  --background: #fff8ee;
-  --foreground: #14352f;
-  --muted: #f0e6d6;
-  --muted-foreground: #4d6b63;
-  --card: #ffffff;
-  --card-foreground: #14352f;
-  --border: color-mix(in oklab, #0f6b5c 14%, transparent);
-  --ring: #ff9f0a;
-  --primary: #0f6b5c;
-  --primary-foreground: #fff8ee;
-  --accent: #ff4d1a;
-  --accent-foreground: #fff8ee;
-  --secondary: #dff3ec;
-  --secondary-foreground: #14352f;
-  --glow: color-mix(in oklab, #ff9f0a 32%, transparent);
-  --glow-strong: color-mix(in oklab, #ff4d1a 22%, transparent);
-  --glow-leaf: color-mix(in oklab, #1fa87a 20%, transparent);
-  --surface-elevated: #ffffff;
-  --grid-line: color-mix(in oklab, #0f6b5c 6%, transparent);
-  --panel: #ffffff;
-  --ink-soft: #4d6b63;
+:root {
+  --areia: #f6f1e7;
+  --areia-elevada: #fffcf7;
+  --verde: #12372a;
+  --dourado: #8a6414;
+  --dourado-fill: #c8932b;
+  --terracota: #a8512f;
+  --nevoa: #6b7368;
+
+  /* Jornada — defaults (amanhecer) */
+  --sky-top: #f5d7b8;
+  --sky-bottom: #f7f2e8;
+  --layer-far: #8a9e8c;
+  --layer-mid: #3f5e4a;
+  --layer-near: #1f3d2e;
+  --grass: #c8932b;
+  --journey-progress: 0;
+  --night-opacity: 0;
+  --on-dourado: #12372a;
+
+  /* Header — verde-cerrado escuro translúcido */
+  --header-bg: rgba(18, 55, 42, 0.82);
+  --header-bg-scrolled: rgba(18, 55, 42, 0.92);
+  --header-fg: #f2efe6;
+  --header-muted: #d2ddd4;
+  --header-border: rgba(242, 239, 230, 0.14);
+
+  --background: var(--areia);
+  --foreground: var(--verde);
+  --muted: #ebe4d6;
+  --muted-foreground: var(--nevoa);
+  --card: var(--areia-elevada);
+  --card-foreground: var(--verde);
+  --border: color-mix(in oklab, var(--verde) 12%, transparent);
+  --ring: var(--dourado);
+  --primary: var(--dourado);
+  --primary-foreground: var(--verde);
+  --secondary: transparent;
+  --secondary-foreground: var(--verde);
+  --panel: var(--areia-elevada);
+  --ink-soft: var(--nevoa);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 150ms;
   --duration-base: 280ms;
-  --duration-slow: 600ms;
+  --duration-slow: 650ms;
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 2rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
 
-  --shadow-soft: 0 18px 50px color-mix(in oklab, #14352f 8%, transparent);
-  --shadow-glow: 0 0 0 1px color-mix(in oklab, #ff9f0a 28%, transparent),
-    0 16px 40px color-mix(in oklab, #ff4d1a 12%, transparent);
+  --shadow-soft: 0 18px 48px color-mix(in oklab, var(--verde) 8%, transparent);
 }
 
 .dark {
-  /* Dark só como opção — ainda quente, não “morto” */
-  --background: #16332d;
-  --foreground: #fff8ee;
-  --muted: #1e4038;
-  --muted-foreground: #b7d4cb;
-  --card: #1e4038;
-  --card-foreground: #fff8ee;
-  --border: color-mix(in oklab, #b7d4cb 18%, transparent);
-  --ring: #ff9f0a;
-  --primary: #ff9f0a;
-  --primary-foreground: #14352f;
-  --accent: #ff4d1a;
-  --accent-foreground: #fff8ee;
-  --secondary: #244940;
-  --secondary-foreground: #fff8ee;
-  --glow: color-mix(in oklab, #ff9f0a 40%, transparent);
-  --glow-strong: color-mix(in oklab, #ff4d1a 30%, transparent);
-  --glow-leaf: color-mix(in oklab, #1fa87a 25%, transparent);
-  --surface-elevated: #244940;
-  --grid-line: color-mix(in oklab, #b7d4cb 10%, transparent);
-  --panel: #1e4038;
-  --ink-soft: #b7d4cb;
+  --areia: #0f1c17;
+  --areia-elevada: #15241e;
+  --verde: #e8efe9;
+  --dourado: #d4a84a;
+  --terracota: #c46a45;
+  --nevoa: #9aaba0;
 
-  --shadow-soft: 0 20px 50px color-mix(in oklab, #000 25%, transparent);
-  --shadow-glow: 0 0 0 1px color-mix(in oklab, #ff9f0a 35%, transparent),
-    0 18px 48px color-mix(in oklab, #ff4d1a 20%, transparent);
+  --background: var(--areia);
+  --foreground: var(--verde);
+  --muted: #1a2a23;
+  --muted-foreground: var(--nevoa);
+  --card: var(--areia-elevada);
+  --card-foreground: var(--verde);
+  --border: color-mix(in oklab, var(--verde) 14%, transparent);
+  --ring: var(--dourado);
+  --primary: var(--dourado);
+  --primary-foreground: #12372a;
+  --secondary: transparent;
+  --secondary-foreground: var(--verde);
+  --panel: var(--areia-elevada);
+  --ink-soft: var(--nevoa);
+
+  --shadow-soft: 0 18px 48px color-mix(in oklab, #000 40%, transparent);
 }
 
 @theme inline {
@@ -94,25 +122,20 @@
   --color-ring: var(--ring);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-cerrado: var(--brand-cerrado);
-  --color-carvao: var(--brand-carvao);
-  --color-areia: var(--brand-areia);
-  --color-ouro: var(--brand-ouro);
-  --color-terracota: var(--brand-terracota);
-  --color-nevoa: var(--brand-nevoa);
-  --color-sol: var(--brand-sol);
-  --color-ember: var(--brand-ember);
-  --color-folha: var(--brand-folha);
-  --color-ceu: var(--brand-ceu);
   --color-panel: var(--panel);
   --color-ink-soft: var(--ink-soft);
 
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-sora);
+  --color-areia: var(--areia);
+  --color-areia-elevada: var(--areia-elevada);
+  --color-verde: var(--verde);
+  --color-dourado: var(--dourado);
+  --color-terracota: var(--terracota);
+  --color-nevoa: var(--nevoa);
+
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-bricolage);
   --font-mono: var(--font-jetbrains);
 
   --radius-sm: var(--radius-sm);
@@ -121,7 +144,6 @@
   --radius-xl: var(--radius-xl);
 
   --shadow-soft: var(--shadow-soft);
-  --shadow-glow: var(--shadow-glow);
 }
 
 @layer base {
@@ -157,29 +179,32 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 85% 0%, var(--glow), transparent 55%),
-      radial-gradient(ellipse 55% 40% at 0% 15%, var(--glow-leaf), transparent 50%),
-      radial-gradient(ellipse 40% 30% at 50% 100%, var(--glow-strong), transparent 55%),
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size:
-      100% 100%,
-      100% 100%,
-      100% 100%,
-      72px 72px,
-      72px 72px;
   }
 
-  @media (min-width: 768px) {
-    body {
-      background-attachment: fixed;
-    }
+  /* Snap de UI: texto/painel trocam em ~300ms, nunca lerp contínuo */
+  html {
+    transition:
+      --foreground 300ms ease,
+      --background 300ms ease,
+      --nevoa 300ms ease,
+      --panel 300ms ease,
+      --border 300ms ease,
+      --muted 300ms ease,
+      --card 300ms ease,
+      --card-foreground 300ms ease,
+      --muted-foreground 300ms ease,
+      --areia 300ms ease,
+      --areia-elevada 300ms ease,
+      --verde 300ms ease,
+      --dourado 300ms ease,
+      color 300ms ease,
+      background-color 300ms ease,
+      border-color 300ms ease;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--brand-ouro) 45%, transparent);
-    color: var(--foreground);
+    background: color-mix(in oklab, var(--dourado) 35%, transparent);
+    color: var(--verde);
   }
 
   :focus-visible {
@@ -203,66 +228,188 @@
     text-wrap: balance;
   }
 
-  /* Padding vertical; horizontal fica no Container */
   .section-pad {
-    @apply py-16 sm:py-20 md:py-28 lg:py-32;
+    @apply py-20 sm:py-24 md:py-32 lg:py-36;
   }
 
   .text-display {
-    font-size: clamp(2.25rem, 8vw + 0.5rem, 5.5rem);
-    line-height: 0.96;
+    font-size: clamp(3.25rem, 11vw, 8rem);
+    line-height: 0.88;
+    letter-spacing: -0.05em;
   }
 
   .text-section {
-    font-size: clamp(1.75rem, 4.5vw + 0.6rem, 3.5rem);
-    line-height: 1.05;
-  }
-
-  .neon-line {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--brand-folha),
-      var(--brand-ouro),
-      var(--brand-terracota),
-      transparent
-    );
-  }
-
-  .sun-orb {
-    background: radial-gradient(
-      circle at center,
-      #fff6c8 0%,
-      var(--brand-sol) 18%,
-      var(--brand-ouro) 42%,
-      var(--brand-ember) 62%,
-      transparent 74%
-    );
+    font-size: clamp(2.15rem, 5.2vw + 0.4rem, 4.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
   }
 
   .glass-panel {
-    @apply border border-border bg-panel/80 backdrop-blur-xl;
+    @apply border border-border bg-panel;
+  }
+
+  .read-surface {
+    background: var(--panel);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      border-color 300ms ease;
+  }
+
+  .read-block {
+    background: var(--panel);
+    color: var(--foreground);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.35rem;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      border-color 300ms ease;
+  }
+
+  @media (min-width: 640px) {
+    .read-block {
+      padding: 1.5rem 1.75rem;
+    }
   }
 
   .tap-target {
     @apply min-h-11 min-w-11;
   }
 
-  .flow-pulse {
-    animation: flow-pulse 2.4s var(--ease-out-expo) infinite;
+  .cerrado-journey {
+    background: transparent;
   }
 
-  @keyframes flow-pulse {
-    0% {
-      transform: translateX(0);
-      opacity: 0;
+  /* Fio dourado — contraste em todas as fases do céu */
+  .fio-dourado-outline {
+    stroke: color-mix(in oklab, var(--foreground) 28%, transparent);
+  }
+
+  .fio-dourado-stroke {
+    stroke: var(--dourado-fill, var(--dourado));
+  }
+
+  .capim-sway {
+    transform-origin: 50% 100%;
+    animation: capim-sway 4.8s ease-in-out infinite;
+  }
+
+  .capim-sway-slow {
+    transform-origin: 50% 100%;
+    animation: capim-sway 6.4s ease-in-out infinite reverse;
+  }
+
+  @keyframes capim-sway {
+    0%,
+    100% {
+      transform: skewX(0deg) translateX(0);
     }
-    15% {
+    50% {
+      transform: skewX(2.2deg) translateX(3px);
+    }
+  }
+
+  .hero-copy {
+    position: relative;
+  }
+
+  .scroll-hint {
+    background: rgba(18, 55, 42, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 rgba(246, 241, 231, 0.12);
+  }
+
+  .scroll-hint-bounce {
+    animation: scroll-hint-bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-hint-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translateY(5px);
       opacity: 1;
     }
+  }
+
+  .star-twinkle {
+    animation: star-twinkle 3.6s ease-in-out infinite;
+  }
+
+  .star-twinkle-slow {
+    animation: star-twinkle 5.4s ease-in-out infinite;
+  }
+
+  @keyframes star-twinkle {
+    0%,
     100% {
-      transform: translateX(100%);
-      opacity: 0;
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .firefly {
+    background: radial-gradient(
+      circle,
+      #fff6c8 0%,
+      var(--dourado) 45%,
+      transparent 72%
+    );
+    box-shadow: 0 0 10px color-mix(in oklab, var(--dourado) 70%, transparent);
+    animation-name: firefly-drift;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+  }
+
+  @keyframes firefly-drift {
+    0%,
+    100% {
+      opacity: 0.15;
+      transform: translate3d(0, 0, 0) scale(0.85);
+    }
+    35% {
+      opacity: 0.95;
+      transform: translate3d(10px, -14px, 0) scale(1.05);
+    }
+    65% {
+      opacity: 0.45;
+      transform: translate3d(-8px, -6px, 0) scale(0.95);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .star-twinkle,
+    .star-twinkle-slow,
+    .firefly,
+    .capim-sway,
+    .capim-sway-slow,
+    .scroll-hint-bounce {
+      animation: none !important;
     }
   }
 }
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+

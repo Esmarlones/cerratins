@@ -13,7 +13,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -35,45 +35,63 @@ export function Header() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4">
-      <div
-        className={cn(
-          "mx-auto flex h-12 max-w-6xl items-center justify-between gap-2 rounded-full border px-2.5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 sm:h-16 sm:gap-3 sm:px-5",
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300",
+        scrolled || open ? "shadow-soft" : "",
+      )}
+      style={{
+        backgroundColor:
           scrolled || open
-            ? "border-border bg-background/80 shadow-soft backdrop-blur-2xl"
-            : "border-white/10 bg-background/30 backdrop-blur-md",
-        )}
-      >
-        <Logo priority className="min-w-0 shrink" />
+            ? "var(--header-bg-scrolled)"
+            : "var(--header-bg)",
+        borderColor:
+          scrolled || open ? "var(--header-border)" : "transparent",
+        color: "var(--header-fg)",
+      }}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[4.25rem] sm:px-5 md:px-6 lg:px-8">
+        <Logo priority className="min-w-0 shrink" tone="cream" />
 
         <nav
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 lg:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex"
           aria-label="Principal"
         >
           {mainNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-3 py-2 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+              className="px-3 py-2 text-sm transition-colors"
+              style={{ color: "var(--header-muted)" }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = "var(--header-fg)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = "var(--header-muted)";
+              }}
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
           <Button
             href={headerCta.href}
             size="sm"
-            variant="accent"
+            variant="primary"
             className="hidden sm:inline-flex"
           >
             {headerCta.label}
           </Button>
           <button
             type="button"
-            className="tap-target inline-flex items-center justify-center rounded-full border border-border lg:hidden"
+            className="tap-target inline-flex items-center justify-center rounded-md border lg:hidden"
+            style={{
+              borderColor: "var(--header-border)",
+              color: "var(--header-fg)",
+            }}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -83,19 +101,19 @@ export function Header() {
             <span aria-hidden className="relative block h-3.5 w-4">
               <span
                 className={cn(
-                  "absolute top-0 left-0 block h-0.5 w-4 origin-center bg-foreground transition-transform duration-300",
+                  "absolute top-0 left-0 block h-0.5 w-4 origin-center bg-current transition-transform duration-300",
                   open && "top-1.5 rotate-45",
                 )}
               />
               <span
                 className={cn(
-                  "absolute top-1.5 left-0 block h-0.5 w-4 bg-foreground transition-opacity duration-300",
+                  "absolute top-1.5 left-0 block h-0.5 w-4 bg-current transition-opacity duration-300",
                   open && "opacity-0",
                 )}
               />
               <span
                 className={cn(
-                  "absolute top-3 left-0 block h-0.5 w-4 origin-center bg-foreground transition-transform duration-300",
+                  "absolute top-3 left-0 block h-0.5 w-4 origin-center bg-current transition-transform duration-300",
                   open && "top-1.5 -rotate-45",
                 )}
               />
@@ -107,14 +125,22 @@ export function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="fixed inset-x-3 top-[calc(max(0.75rem,env(safe-area-inset-top))+3.25rem)] z-50 max-h-[min(70svh,calc(100svh-5rem))] overflow-y-auto rounded-3xl border border-border bg-background/97 shadow-soft backdrop-blur-2xl lg:hidden"
+        className="border-t lg:hidden"
+        style={{
+          borderColor: "var(--header-border)",
+          backgroundColor: "var(--header-bg-scrolled)",
+        }}
       >
-        <nav className="flex flex-col gap-1 px-3 py-4" aria-label="Mobile">
+        <nav
+          className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-5"
+          aria-label="Mobile"
+        >
           {mainNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-2xl px-4 py-3.5 text-base font-medium text-foreground active:bg-muted/60"
+              className="rounded-md px-3 py-3.5 text-base font-medium"
+              style={{ color: "var(--header-fg)" }}
               onClick={() => setOpen(false)}
             >
               {item.label}
@@ -122,7 +148,7 @@ export function Header() {
           ))}
           <Button
             href={headerCta.href}
-            variant="accent"
+            variant="primary"
             className="mt-2 w-full"
             onClick={() => setOpen(false)}
           >
@@ -130,15 +156,6 @@ export function Header() {
           </Button>
         </nav>
       </div>
-
-      {open ? (
-        <button
-          type="button"
-          aria-label="Fechar menu"
-          className="fixed inset-0 z-40 bg-carvao/25 backdrop-blur-[2px] lg:hidden"
-          onClick={() => setOpen(false)}
-        />
-      ) : null}
     </header>
   );
 }

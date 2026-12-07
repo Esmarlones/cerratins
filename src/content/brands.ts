@@ -79,7 +79,7 @@ export const brands: Brand[] = [
 
 export const brandsSection = {
   id: "marcas",
-  eyebrow: "07 · Ecossistema",
+  eyebrow: "Ecossistema",
   title: "Marcas que nascem na Cerratins",
   lead: "Produtos, mídia e cultura sob a mesma engenharia — prova além do projeto pontual.",
 } as const;

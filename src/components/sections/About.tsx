@@ -10,11 +10,8 @@ export function About() {
       <Container wide>
         <div className="grid items-start gap-8 sm:gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <Reveal>
-            <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-cerrado uppercase sm:mb-4 sm:gap-3 sm:text-[11px] sm:tracking-[0.28em]">
-              <span
-                aria-hidden
-                className="h-px w-6 bg-gradient-to-r from-folha via-ouro to-terracota sm:w-8"
-              />
+            <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-verde uppercase sm:mb-4 sm:gap-3 sm:text-[11px] sm:tracking-[0.28em]">
+              <span aria-hidden className="h-px w-6 bg-dourado sm:w-8" />
               {aboutContent.eyebrow}
             </p>
             <h2
@@ -29,15 +26,15 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-panel/60 p-5 sm:rounded-[2rem] sm:p-8 md:p-10">
+            <div className="relative overflow-hidden border border-border bg-panel/60 p-5 sm:p-8 md:p-10">
               <div
                 aria-hidden
-                className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-[radial-gradient(circle,var(--brand-ouro)_0%,transparent_70%)] opacity-40 blur-2xl"
+                className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-[radial-gradient(circle,var(--brand-ouro)_0%,transparent_70%)] opacity-30 blur-2xl"
               />
               <p className="font-display text-[2rem] leading-[1.05] font-semibold tracking-tight sm:text-5xl md:text-6xl">
-                <span className="text-folha">{siteConfig.foundingConcept.cerrado}</span>
-                <span className="mx-2 text-terracota sm:mx-3">+</span>
-                <span className="block text-cerrado sm:inline">
+                <span className="text-dourado">{siteConfig.foundingConcept.cerrado}</span>
+                <span className="mx-2 text-dourado sm:mx-3">+</span>
+                <span className="block text-verde sm:inline">
                   {siteConfig.foundingConcept.tocantins}
                 </span>
               </p>
@@ -67,11 +64,11 @@ export function About() {
           </Reveal>
         </div>
 
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:mt-16 sm:grid-cols-3 sm:rounded-[1.75rem]">
+        <ul className="mt-10 grid gap-px overflow-hidden border border-border bg-border sm:mt-16 sm:grid-cols-3">
           {aboutContent.values.map((value, index) => (
             <Reveal key={value.title} as="li" delay={0.06 * index}>
               <article className="h-full bg-background px-5 py-6 sm:px-8 sm:py-8">
-                <p className="font-mono text-xs text-ouro">0{index + 1}</p>
+                <p className="font-mono text-xs text-dourado">0{index + 1}</p>
                 <h3 className="font-display mt-3 text-lg font-semibold sm:text-xl">
                   {value.title}
                 </h3>

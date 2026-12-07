@@ -39,7 +39,7 @@ export const impactMetrics: ImpactMetric[] = [
 
 export const impactSection = {
   id: "impacto",
-  eyebrow: "01 · Impacto",
+  eyebrow: "Prova",
   title: "Resultado que a operação sente",
-  lead: "Antes do discurso: números e efeitos que a tecnologia precisa entregar.",
+  lead: "Números e efeitos que a tecnologia precisa entregar — antes do discurso.",
 } as const;

@@ -12,15 +12,15 @@ export type Service = {
 };
 
 export const servicesSection = {
-  eyebrow: "02 · Serviços",
-  title: "O que entregamos",
-  lead: "Seis frentes de engenharia e produto — do software à capacitação — com a mesma assinatura Cerratins.",
+  eyebrow: "Oferta",
+  title: "O que construímos",
+  lead: "Seis frentes — do software à capacitação — com a mesma engenharia e a assinatura Cerratins.",
 } as const;
 
 export const servicesPage = {
   eyebrow: "Capacidades",
-  title: "O que a Cerratins entrega de ponta a ponta",
-  lead: "Seis frentes de engenharia e produto — para operar, automatizar, comunicar e capacitar com a mesma marca.",
+  title: "Engenharia de ponta a ponta",
+  lead: "Software, automação, IA, presença digital e formação — para operar, escalar e comunicar com clareza.",
 } as const;
 
 export const services: Service[] = [

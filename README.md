@@ -144,20 +144,26 @@ Trocar um texto **não** exige abrir JSX de seção.
 
 ### Ser notificado nos envios
 
-**Opção rápida (recomendada):** [FormSubmit](https://formsubmit.co) — só o e-mail.
-
 ```env
-CONTACT_PROVIDER=formsubmit
+CONTACT_PROVIDER=auto
 CONTACT_TO_EMAIL=seu@email.com
 ```
 
-No **primeiro** envio do formulário, o FormSubmit manda um e-mail de ativação — confirme o link. Depois disso, cada lead chega no inbox.
+`auto` tenta, nesta ordem, os provedores **configurados**: Web3Forms → Resend → FormSubmit.  
+Se o e-mail falhar, o formulário oferece **WhatsApp** com a mensagem preenchida.
 
-**Alternativas:** [Web3Forms](https://web3forms.com) (`WEB3FORMS_ACCESS_KEY`) ou [Resend](https://resend.com).
+**Recomendado (estável):** [Web3Forms](https://web3forms.com) — chave grátis.
+
+```env
+CONTACT_PROVIDER=web3forms
+WEB3FORMS_ACCESS_KEY=sua_chave
+```
+
+**Alternativas:** [FormSubmit](https://formsubmit.co) (no 1º envio, confirme o e-mail de ativação) ou [Resend](https://resend.com).
 
 **Opcional:** webhook (Discord/Slack/Make) em `NOTIFY_WEBHOOK_URL`.
 
-Em desenvolvimento sem envio real: `CONTACT_PROVIDER=console`.
+Em desenvolvimento sem envio real: `CONTACT_PROVIDER=console` (com `auto`, o console já entra como último recurso em `next dev`).
 
 ---
 

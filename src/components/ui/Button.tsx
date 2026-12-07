@@ -3,20 +3,15 @@ import { cn } from "@/lib/utils";
 
 const variants = {
   primary:
-    "bg-primary text-primary-foreground shadow-glow hover:brightness-110 active:scale-[0.98]",
+    "border border-transparent bg-[color:var(--dourado-fill,#c8932b)] text-[color:var(--on-dourado,#12372a)] hover:brightness-105 active:scale-[0.99]",
   secondary:
-    "bg-secondary text-secondary-foreground hover:brightness-110 active:scale-[0.98]",
-  outline:
-    "border border-border/80 bg-transparent text-foreground hover:border-ouro/60 hover:bg-ouro/5 active:scale-[0.98]",
-  ghost: "bg-transparent text-foreground hover:bg-muted/60",
-  accent:
-    "bg-gradient-to-r from-ouro via-ember to-terracota text-carvao shadow-glow hover:brightness-110 active:scale-[0.98]",
+    "border border-foreground/25 bg-transparent text-foreground hover:border-foreground/50 hover:bg-foreground/[0.04] active:scale-[0.99]",
 } as const;
 
 const sizes = {
   sm: "h-10 min-h-10 px-4 text-sm",
   md: "h-11 min-h-11 px-5 text-sm sm:h-12 sm:px-6",
-  lg: "h-12 min-h-12 px-6 text-[15px] sm:h-14 sm:px-8 sm:text-base",
+  lg: "h-12 min-h-12 px-7 text-[15px] sm:h-14 sm:px-8 sm:text-base",
 } as const;
 
 type ButtonBaseProps = {
@@ -43,7 +38,7 @@ export function Button({
   ...props
 }: ButtonAsButton | ButtonAsLink) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-tight transition-[transform,filter,background-color,box-shadow,border-color] duration-300 ease-[var(--ease-out-expo)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-tight transition-[transform,background-color,border-color,filter] duration-300 ease-[var(--ease-out-expo)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],
     className,

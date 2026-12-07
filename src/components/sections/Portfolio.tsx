@@ -5,19 +5,19 @@ import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 
 const iconTone = [
-  "bg-folha/10 text-folha",
-  "bg-ouro/15 text-terracota",
-  "bg-cerrado/10 text-cerrado",
+  "bg-dourado/10 text-dourado",
+  "bg-dourado/15 text-terracota",
+  "bg-verde/10 text-verde",
 ];
 
 export function Portfolio() {
   return (
     <Section id={portfolioSection.id} ariaLabelledBy="portfolio-title" fullBleed>
-      <div className="bg-ceu/80">
+      <div className="bg-muted/80">
         <Container wide className="section-pad">
           <Reveal>
             <div className="mb-10 max-w-3xl sm:mb-14">
-              <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-cerrado uppercase sm:mb-4 sm:gap-3 sm:text-[11px] sm:tracking-[0.28em]">
+              <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-verde uppercase sm:mb-4 sm:gap-3 sm:text-[11px] sm:tracking-[0.28em]">
                 <span
                   aria-hidden
                   className="h-px w-6 bg-gradient-to-r from-folha to-ouro sm:w-8"
@@ -49,7 +49,7 @@ export function Portfolio() {
                       name={item.icon}
                       className="relative h-16 w-16 transition-transform duration-500 group-hover:scale-110 sm:h-20 sm:w-20 md:h-24 md:w-24"
                     />
-                    <span className="relative rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-carvao shadow-soft">
+                    <span className="relative rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-verde shadow-soft">
                       {item.category}
                     </span>
                   </div>
@@ -64,7 +64,7 @@ export function Portfolio() {
                       {item.description}
                     </p>
                     {item.status === "placeholder" ? (
-                      <p className="mt-5 font-mono text-[11px] tracking-wide text-cerrado uppercase sm:mt-6">
+                      <p className="mt-5 font-mono text-[11px] tracking-wide text-verde uppercase sm:mt-6">
                         Em documentação
                       </p>
                     ) : null}

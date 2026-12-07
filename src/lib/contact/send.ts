@@ -7,8 +7,8 @@ import type {
 
 /**
  * Adapter de envio de contato.
- * CONTACT_PROVIDER: console | formsubmit | resend | web3forms
- * Opcional: NOTIFY_WEBHOOK_URL (Discord/Slack/Make) dispara alerta após envio ok.
+ * CONTACT_PROVIDER: auto | console | formsubmit | resend | web3forms
+ * Em `auto`, tenta provedores configurados nesta ordem: web3forms → resend → formsubmit.
  */
 
 function formatText(payload: ContactInput) {
@@ -55,6 +55,14 @@ function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
+async function parseJsonSafe(response: Response) {
+  try {
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
 const consoleProvider: ContactProvider = {
   async send(payload) {
     console.info("[contact]", {
@@ -66,7 +74,7 @@ const consoleProvider: ContactProvider = {
 };
 
 const resendProvider: ContactProvider = {
-  async send(payload, _options) {
+  async send(payload) {
     const apiKey = process.env.RESEND_API_KEY;
     const to = process.env.CONTACT_TO_EMAIL;
     const from = process.env.CONTACT_FROM_EMAIL;
@@ -142,16 +150,26 @@ const formsubmitProvider: ContactProvider = {
       },
     );
 
-    const result = (await response.json()) as {
+    const result = (await parseJsonSafe(response)) as {
       success?: string | boolean;
       message?: string;
-    };
+      status?: number;
+      title?: string;
+    } | null;
 
-    const message = (result.message ?? "").toLowerCase();
+    // Cloudflare / outage do FormSubmit
+    if (!response.ok && (response.status >= 500 || result?.status === 521)) {
+      console.error("[contact:formsubmit:outage]", result ?? response.status);
+      return {
+        ok: false,
+        error: "Serviço de e-mail temporariamente indisponível.",
+      };
+    }
+
+    const message = (result?.message ?? "").toLowerCase();
     const needsActivation =
       message.includes("activation") || message.includes("activate form");
 
-    // 1º envio: FormSubmit pede ativação por e-mail — trata como ok
     if (needsActivation) {
       console.info("[contact:formsubmit] ativação enviada para", to);
       return { ok: true };
@@ -159,8 +177,8 @@ const formsubmitProvider: ContactProvider = {
 
     const failed =
       !response.ok ||
-      result.success === false ||
-      result.success === "false";
+      result?.success === false ||
+      result?.success === "false";
 
     if (failed) {
       console.error("[contact:formsubmit]", result);
@@ -173,7 +191,7 @@ const formsubmitProvider: ContactProvider = {
 
 /** https://web3forms.com — chave grátis, e-mail de notificação no painel */
 const web3formsProvider: ContactProvider = {
-  async send(payload, _options) {
+  async send(payload) {
     const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
       return {
@@ -199,8 +217,12 @@ const web3formsProvider: ContactProvider = {
       }),
     });
 
-    const result = (await response.json()) as { success?: boolean; message?: string };
-    if (!response.ok || !result.success) {
+    const result = (await parseJsonSafe(response)) as {
+      success?: boolean;
+      message?: string;
+    } | null;
+
+    if (!response.ok || !result?.success) {
       console.error("[contact:web3forms]", result);
       return { ok: false, error: "Falha ao enviar a notificação." };
     }
@@ -250,12 +272,68 @@ async function notifyWebhook(payload: ContactInput) {
   }
 }
 
-function getProvider(): ContactProvider {
-  const name = (process.env.CONTACT_PROVIDER ?? "console").toLowerCase();
+function isConfigured(name: string) {
+  if (name === "console") return true;
+  if (name === "formsubmit") return Boolean(process.env.CONTACT_TO_EMAIL);
+  if (name === "web3forms") return Boolean(process.env.WEB3FORMS_ACCESS_KEY);
+  if (name === "resend") {
+    return Boolean(
+      process.env.RESEND_API_KEY &&
+        process.env.CONTACT_TO_EMAIL &&
+        process.env.CONTACT_FROM_EMAIL,
+    );
+  }
+  return false;
+}
+
+function providerByName(name: string): ContactProvider | null {
   if (name === "formsubmit") return formsubmitProvider;
   if (name === "resend") return resendProvider;
   if (name === "web3forms") return web3formsProvider;
-  return consoleProvider;
+  if (name === "console") return consoleProvider;
+  return null;
+}
+
+function resolveProviderChain(): { name: string; provider: ContactProvider }[] {
+  const raw = (process.env.CONTACT_PROVIDER ?? "auto").toLowerCase().trim();
+
+  if (raw === "auto") {
+    const order = ["web3forms", "resend", "formsubmit"] as const;
+    const chain: { name: string; provider: ContactProvider }[] = order
+      .filter(isConfigured)
+      .map((name) => ({ name, provider: providerByName(name)! }));
+    // Em dev, console como último recurso para não bloquear o formulário
+    if (process.env.NODE_ENV !== "production") {
+      chain.push({ name: "console", provider: consoleProvider });
+    }
+    return chain;
+  }
+
+  // Lista explícita: formsubmit,web3forms
+  if (raw.includes(",")) {
+    return raw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .filter(isConfigured)
+      .map((name) => ({ name, provider: providerByName(name)! }))
+      .filter((p) => p.provider);
+  }
+
+  const single = providerByName(raw);
+  if (single && isConfigured(raw)) {
+    return [{ name: raw, provider: single }];
+  }
+
+  // Sem provedor válido: console em desenvolvimento; erro em produção
+  if (process.env.NODE_ENV !== "production") {
+    console.warn(
+      "[contact] Nenhum provedor configurado — usando console em desenvolvimento.",
+    );
+    return [{ name: "console", provider: consoleProvider }];
+  }
+
+  return [];
 }
 
 export async function sendContactMessage(
@@ -263,11 +341,31 @@ export async function sendContactMessage(
   options?: ContactSendOptions,
 ): Promise<ContactResult> {
   try {
-    const result = await getProvider().send(payload, options);
-    if (result.ok) {
-      await notifyWebhook(payload);
+    const chain = resolveProviderChain();
+    if (!chain.length) {
+      return {
+        ok: false,
+        error:
+          "Envio de e-mail não configurado. Defina CONTACT_PROVIDER e as chaves do provedor.",
+      };
     }
-    return result;
+
+    let lastError = "Falha ao enviar a notificação.";
+
+    for (const { name, provider } of chain) {
+      const result = await provider.send(payload, options);
+      if (result.ok) {
+        if (name !== "console") {
+          console.info(`[contact] enviado via ${name}`);
+        }
+        await notifyWebhook(payload);
+        return result;
+      }
+      lastError = result.error;
+      console.warn(`[contact:${name}] falhou —`, result.error);
+    }
+
+    return { ok: false, error: lastError };
   } catch {
     return { ok: false, error: "Erro inesperado ao enviar a mensagem." };
   }

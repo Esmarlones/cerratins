@@ -8,6 +8,8 @@ type SectionHeadingProps = {
   className?: string;
   titleId?: string;
   large?: boolean;
+  /** Envolve em painel de leitura (padrão na jornada) */
+  surface?: boolean;
 };
 
 export function SectionHeading({
@@ -18,38 +20,44 @@ export function SectionHeading({
   className,
   titleId,
   large = false,
+  surface = true,
 }: SectionHeadingProps) {
-  return (
-    <div
-      className={cn(
-        "mb-10 max-w-3xl sm:mb-12 md:mb-14",
-        align === "center" && "mx-auto text-center",
-        className,
-      )}
-    >
+  const inner = (
+    <>
       {eyebrow ? (
-        <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-cerrado uppercase sm:mb-4 sm:gap-3 sm:text-[11px] sm:tracking-[0.28em]">
-          <span
-            aria-hidden
-            className="h-px w-6 bg-gradient-to-r from-folha via-ouro to-terracota sm:w-8"
-          />
+        <p className="mb-4 font-mono text-[11px] tracking-[0.2em] text-nevoa uppercase">
           {eyebrow}
         </p>
       ) : null}
       <h2
         id={titleId}
         className={cn(
-          "font-display font-semibold tracking-tight text-balance",
-          large ? "text-section" : "text-[1.75rem] leading-tight sm:text-4xl md:text-[2.75rem]",
+          "font-display font-bold tracking-tight text-balance text-foreground",
+          large
+            ? "text-section"
+            : "text-[1.85rem] leading-tight sm:text-4xl md:text-[2.75rem]",
         )}
       >
         {title}
       </h2>
       {lead ? (
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-nevoa sm:text-lg">
           {lead}
         </p>
       ) : null}
+    </>
+  );
+
+  return (
+    <div
+      className={cn(
+        "mb-12 max-w-3xl sm:mb-14 md:mb-16",
+        align === "center" && "mx-auto text-center",
+        surface && "read-block",
+        className,
+      )}
+    >
+      {inner}
     </div>
   );
 }

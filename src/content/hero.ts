@@ -1,15 +1,12 @@
 export const heroContent = {
   brand: "Cerratins",
-  eyebrow: "Empresa de tecnologia · Tocantins",
-  title: "Sistemas, automação e IA que o negócio usa de verdade.",
+  eyebrow: "Cerrado · Tocantins · Tecnologia",
+  title: "Tecnologia que a operação sente.",
   subtitle:
-    "Engenharia do diagnóstico ao go-live — com a assinatura do Cerrado e produto em produção.",
+    "Sistemas, automação e IA com engenharia clara — do Cerrado para o seu negócio.",
   primaryCta: {
-    label: "Fale com a gente",
+    label: "Começar conversa",
     href: "/#contato",
   },
-  secondaryCta: {
-    label: "Ver serviços",
-    href: "/servicos",
-  },
+  scrollHint: "Role para atravessar o Cerrado",
 } as const;

@@ -4,25 +4,24 @@ import { processSteps } from "@/content/process";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { ServiceIcon } from "@/components/sections/ServiceIcon";
 
 export function ServicesPage() {
   return (
     <>
-      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
+      <section className="relative overflow-hidden bg-verde pt-28 pb-20 text-areia sm:pt-36 sm:pb-24">
         <div
           aria-hidden
-          className="sun-orb pointer-events-none absolute top-10 right-[-12%] h-72 w-72 opacity-60 blur-3xl"
+          className="pointer-events-none absolute top-0 right-0 h-full w-1/2 bg-[radial-gradient(ellipse_at_80%_10%,rgba(61,186,149,0.22),transparent_55%)]"
         />
         <Container wide className="relative">
           <Reveal>
-            <p className="font-mono text-[11px] tracking-[0.28em] text-cerrado uppercase">
+            <p className="text-sm font-medium text-dourado">
               {servicesPage.eyebrow}
             </p>
-            <h1 className="font-display mt-4 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.98] font-semibold tracking-tight text-balance">
+            <h1 className="font-display mt-5 max-w-4xl text-[clamp(2.5rem,7vw,5rem)] leading-[0.94] font-extrabold tracking-tight text-balance">
               {servicesPage.title}
             </h1>
-            <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-areia/60 sm:text-lg">
               {servicesPage.lead}
             </p>
             <div className="mt-8 flex flex-wrap gap-2">
@@ -30,7 +29,7 @@ export function ServicesPage() {
                 <a
                   key={service.id}
                   href={`#${service.id}`}
-                  className="rounded-full border border-border bg-white/70 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-ouro/50 hover:text-foreground"
+                  className="border border-areia/20 px-3 py-1.5 text-xs text-areia/70 transition-colors hover:border-dourado/50 hover:text-dourado"
                 >
                   {service.shortTitle}
                 </a>
@@ -41,65 +40,60 @@ export function ServicesPage() {
       </section>
 
       <section className="pb-20 sm:pb-28">
-        <Container wide>
-          <ul className="space-y-8 sm:space-y-12">
+        <Container wide className="pt-10 sm:pt-14">
+          <ul>
             {services.map((service, index) => (
-              <Reveal key={service.id} as="li" delay={0.04 * index}>
+              <Reveal key={service.id} as="li" delay={0.03 * index}>
                 <article
                   id={service.id}
-                  className="scroll-mt-28 grid gap-6 overflow-hidden rounded-[1.75rem] border border-border bg-panel/70 p-5 sm:gap-8 sm:rounded-[2rem] sm:p-8 lg:grid-cols-[1fr_1.15fr] lg:p-10"
+                  className="scroll-mt-28 grid gap-8 border-b border-border py-12 sm:py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16"
                 >
                   <div>
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-folha/30 bg-white text-folha shadow-glow">
-                      <ServiceIcon name={service.icon} />
-                    </div>
-                    <p className="mt-5 font-mono text-[11px] tracking-[0.22em] text-terracota uppercase">
-                      0{index + 1} · {service.shortTitle}
+                    <p className="font-display text-sm font-semibold text-verde">
+                      {String(index + 1).padStart(2, "0")} · {service.shortTitle}
                     </p>
-                    <h2 className="font-display mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+                    <h2 className="font-display mt-3 text-2xl font-bold tracking-tight sm:text-4xl">
                       {service.title}
                     </h2>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    <p className="mt-5 text-base leading-relaxed text-muted-foreground">
                       {service.body}
                     </p>
                     <Button
                       href="/#contato"
-                      variant="accent"
+                      variant="primary"
                       size="sm"
-                      className="mt-6"
+                      className="mt-8"
                     >
                       Falar sobre isso
                     </Button>
                   </div>
 
-                  <div className="grid gap-6 sm:grid-cols-2">
+                  <div className="grid gap-8 sm:grid-cols-2">
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.2em] text-cerrado uppercase">
+                      <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
                         Entregas
                       </p>
-                      <ul className="mt-3 space-y-2">
+                      <ul className="mt-4 space-y-3">
                         {service.highlights.map((item) => (
                           <li
                             key={item}
-                            className="text-sm leading-relaxed text-foreground/90"
+                            className="border-l-2 border-verde/40 pl-3 text-sm leading-relaxed"
                           >
-                            <span className="mr-2 text-terracota">▸</span>
                             {item}
                           </li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.2em] text-cerrado uppercase">
+                      <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
                         Resultado
                       </p>
-                      <ul className="mt-3 space-y-2">
+                      <ul className="mt-4 space-y-3">
                         {service.outcomes.map((item) => (
                           <li
                             key={item}
-                            className="text-sm leading-relaxed text-foreground/90"
+                            className="border-l-2 border-foreground/15 pl-3 text-sm leading-relaxed"
                           >
-                            <span className="mr-2 text-folha">●</span>
                             {item}
                           </li>
                         ))}
@@ -113,22 +107,24 @@ export function ServicesPage() {
         </Container>
       </section>
 
-      <section className="border-y border-border bg-ceu/60 py-16 sm:py-20">
+      <section className="border-y border-border bg-muted/50 section-pad">
         <Container wide>
           <Reveal>
-            <h2 className="font-display text-section max-w-3xl font-semibold tracking-tight">
+            <h2 className="font-display text-section max-w-3xl font-bold tracking-tight">
               Como conduzimos cada frente
             </h2>
-            <p className="mt-4 max-w-2xl text-muted-foreground">
+            <p className="mt-5 max-w-2xl text-muted-foreground">
               O mesmo método em software, automação e IA: diagnóstico, arquitetura,
               construção e evolução.
             </p>
           </Reveal>
-          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, index) => (
               <Reveal key={step.id} as="li" delay={0.05 * index}>
-                <p className="font-mono text-xs text-ouro">{step.step}</p>
-                <h3 className="font-display mt-2 text-lg font-semibold">
+                <p className="font-display text-sm font-semibold text-verde">
+                  {step.step}
+                </p>
+                <h3 className="font-display mt-3 text-lg font-semibold">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -137,13 +133,13 @@ export function ServicesPage() {
               </Reveal>
             ))}
           </ol>
-          <div className="mt-12">
-            <Button href="/#contato" variant="accent" size="lg">
+          <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Button href="/#contato" variant="primary" size="lg">
               Solicitar diagnóstico
             </Button>
             <Link
               href="/sobre"
-              className="ml-0 mt-4 inline-block text-sm text-cerrado underline-offset-4 hover:underline sm:ml-6 sm:mt-0"
+              className="text-sm text-verde underline-offset-4 hover:underline"
             >
               Conhecer a Cerratins
             </Link>

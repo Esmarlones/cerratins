@@ -13,9 +13,9 @@ export function Process() {
       className="section-pad"
     >
       <Container wide>
-        <Reveal>
+        <Reveal variant="emerge">
           <SectionHeading
-            eyebrow="05 · Método"
+            eyebrow="Método"
             title="Do diagnóstico ao go-live"
             lead="Quatro etapas com entregas visíveis — a mesma disciplina em software, automação e IA."
             titleId="process-title"
@@ -23,32 +23,20 @@ export function Process() {
           />
         </Reveal>
 
-        <ol className="relative mx-auto max-w-3xl">
-          <div
-            aria-hidden
-            className="absolute top-3 bottom-3 left-[13px] w-px bg-gradient-to-b from-ouro via-terracota to-transparent sm:left-[19px]"
-          />
-
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {processSteps.map((step, index) => (
-            <Reveal
-              key={step.id}
-              as="li"
-              delay={0.07 * index}
-              className="relative pb-10 last:pb-0 sm:pb-12"
-            >
-              <div className="grid grid-cols-[32px_1fr] gap-4 sm:grid-cols-[48px_1fr] sm:gap-8">
-                <div className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full border border-ouro/50 bg-background text-[10px] font-semibold text-ouro shadow-glow sm:h-10 sm:w-10 sm:text-sm">
+            <Reveal key={step.id} as="li" delay={0.06 * index} variant="glow">
+              <article className="read-surface h-full rounded-md px-5 py-6">
+                <p className="font-display text-sm font-semibold text-dourado">
                   {step.step}
-                </div>
-                <div className="min-w-0 pt-0.5">
-                  <h3 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:mt-3 sm:text-base">
-                    {step.description}
-                  </p>
-                </div>
-              </div>
+                </p>
+                <h3 className="font-display mt-4 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-nevoa sm:text-[15px]">
+                  {step.description}
+                </p>
+              </article>
             </Reveal>
           ))}
         </ol>

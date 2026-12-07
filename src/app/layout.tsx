@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Sora } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { siteConfig } from "@/content/site";
 import { buildMetadata, organizationJsonLd } from "@/lib/seo";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -38,8 +39,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFF8EE" },
-    { media: "(prefers-color-scheme: dark)", color: "#16332D" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F1E7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F1C17" },
   ],
   colorScheme: "light dark",
 };
@@ -47,7 +48,7 @@ export const viewport: Viewport = {
 const themeInitScript = `
 (() => {
   try {
-    const key = 'cerratins-theme-v2';
+    const key = 'cerratins-theme-v4';
     const stored = localStorage.getItem(key);
     const theme = stored === 'light' || stored === 'dark' ? stored : 'light';
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -61,7 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${sora.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${bricolage.variable} ${dmSans.variable} ${jetbrains.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

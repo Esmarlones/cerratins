@@ -30,7 +30,7 @@ export function SocialIcons({ className }: SocialIconsProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={item.label}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-ouro/50 hover:text-ouro"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-nevoa transition-colors hover:border-dourado/50 hover:text-dourado"
           >
             <svg
               width="18"

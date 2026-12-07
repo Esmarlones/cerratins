@@ -9,32 +9,34 @@ type ComingSoonProps = {
 
 export function ComingSoon({ title, description }: ComingSoonProps) {
   return (
-    <section className="relative flex min-h-[80svh] items-center overflow-hidden pt-28 pb-20">
+    <section className="relative flex min-h-[80svh] items-center overflow-hidden bg-verde pt-28 pb-20 text-areia">
       <div
         aria-hidden
-        className="sun-orb pointer-events-none absolute top-20 right-[-10%] h-80 w-80 opacity-50 blur-3xl"
+        className="pointer-events-none absolute top-0 right-0 h-full w-1/2 bg-[radial-gradient(ellipse_at_70%_30%,rgba(61,186,149,0.2),transparent_55%)]"
       />
       <Container className="relative max-w-2xl text-center">
-        <p className="font-mono text-[11px] tracking-[0.28em] text-ouro uppercase">
-          Em breve
-        </p>
-        <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl md:text-6xl">
+        <p className="text-sm font-medium text-dourado">Em breve</p>
+        <h1 className="font-display mt-5 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl md:text-6xl">
           {title}
         </h1>
-        <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p className="mt-5 text-base leading-relaxed text-areia/60 sm:text-lg">
           {description}
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button href="/#contato" variant="accent">
+          <Button href="/#contato" variant="primary">
             Fale com a gente
           </Button>
-          <Button href="/" variant="outline">
+          <Button
+            href="/"
+            variant="secondary"
+            className="border-areia/25 text-areia hover:border-areia/50 hover:bg-areia/5"
+          >
             Voltar ao início
           </Button>
         </div>
-        <p className="mt-10 text-sm text-muted-foreground">
+        <p className="mt-10 text-sm text-areia/45">
           Explore a{" "}
-          <Link href="/#servicos" className="text-ouro underline-offset-4 hover:underline">
+          <Link href="/#servicos" className="text-dourado underline-offset-4 hover:underline">
             home institucional
           </Link>
           .

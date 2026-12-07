@@ -19,27 +19,19 @@ export function Accordion({ items, className }: AccordionProps) {
   const baseId = useId();
 
   return (
-    <div className={cn("space-y-3", className)}>
+    <div className={cn("divide-y divide-border border-y border-border", className)}>
       {items.map((item) => {
         const isOpen = openId === item.id;
         const panelId = `${baseId}-${item.id}-panel`;
         const buttonId = `${baseId}-${item.id}-button`;
 
         return (
-          <div
-            key={item.id}
-            className={cn(
-              "overflow-hidden rounded-2xl border transition-colors",
-              isOpen
-                ? "border-ouro/40 bg-background shadow-glow"
-                : "border-border bg-background/60",
-            )}
-          >
+          <div key={item.id}>
             <h3>
               <button
                 id={buttonId}
                 type="button"
-                className="flex w-full items-start justify-between gap-3 px-4 py-4 text-left text-[15px] leading-snug font-medium transition-colors hover:bg-muted/30 focus-visible:bg-muted/30 sm:items-center sm:gap-4 sm:px-5 sm:text-base"
+                className="flex w-full items-start justify-between gap-4 py-5 text-left text-[15px] leading-snug font-medium transition-colors hover:text-verde sm:items-center sm:text-base"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
@@ -48,8 +40,8 @@ export function Accordion({ items, className }: AccordionProps) {
                 <span
                   aria-hidden
                   className={cn(
-                    "tap-target mt-0.5 flex shrink-0 items-center justify-center rounded-full border border-border text-ouro transition-transform duration-300 sm:mt-0",
-                    isOpen && "rotate-45 border-ouro/50",
+                    "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-border text-verde transition-transform duration-300 sm:mt-0",
+                    isOpen && "rotate-45",
                   )}
                 >
                   +
@@ -61,7 +53,7 @@ export function Accordion({ items, className }: AccordionProps) {
               role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="px-4 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-5"
+              className="pb-5 text-sm leading-relaxed text-muted-foreground"
             >
               {item.answer}
             </div>

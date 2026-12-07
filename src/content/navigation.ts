@@ -4,10 +4,8 @@ export type NavItem = {
   external?: boolean;
 };
 
-/** Nav enxuta — páginas + âncoras principais da home */
 export const mainNav: NavItem[] = [
   { label: "Serviços", href: "/servicos" },
-  { label: "Fluxo", href: "/#fluxo" },
   { label: "Marcas", href: "/#marcas" },
   { label: "Sobre", href: "/sobre" },
   { label: "Contato", href: "/#contato" },
@@ -23,6 +21,6 @@ export const footerNav: NavItem[] = [
 ];
 
 export const headerCta = {
-  label: "Fale com a gente",
+  label: "Falar conosco",
   href: "/#contato",
 } as const;

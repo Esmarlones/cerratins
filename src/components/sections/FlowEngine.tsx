@@ -8,10 +8,10 @@ import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 
 const kindTone = {
-  input: "border-folha/40 text-folha",
-  process: "border-ouro/45 text-terracota",
-  ai: "border-cerrado/40 text-cerrado",
-  output: "border-terracota/40 text-terracota",
+  input: "border-dourado/40 text-dourado",
+  process: "border-dourado/50 text-dourado",
+  ai: "border-terracota/45 text-terracota",
+  output: "border-areia/35 text-areia",
 } as const;
 
 export function FlowEngine() {
@@ -26,11 +26,8 @@ export function FlowEngine() {
     >
       <Container wide>
         <Reveal>
-          <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-cerrado uppercase sm:mb-4 sm:gap-3 sm:text-[11px] sm:tracking-[0.28em]">
-            <span
-              aria-hidden
-              className="h-px w-6 bg-gradient-to-r from-folha via-ouro to-terracota sm:w-8"
-            />
+          <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-verde uppercase sm:mb-4 sm:gap-3 sm:text-[11px] sm:tracking-[0.28em]">
+            <span aria-hidden className="h-px w-6 bg-dourado sm:w-8" />
             {flowSection.eyebrow}
           </p>
           <h2
@@ -44,14 +41,14 @@ export function FlowEngine() {
           </p>
         </Reveal>
 
-        <div className="relative mt-12 overflow-hidden rounded-[2rem] border border-border bg-carvao px-4 py-10 text-areia sm:mt-16 sm:px-8 sm:py-14 md:px-12">
+        <div className="relative mt-12 overflow-hidden border border-areia/10 bg-verde px-4 py-10 text-areia sm:mt-16 sm:px-8 sm:py-14 md:px-12">
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,248,238,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,248,238,0.06)_1px,transparent_1px)] [background-size:32px_32px]"
+            className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(200,245,66,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(200,245,66,0.06)_1px,transparent_1px)] [background-size:36px_36px]"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-24 left-1/3 h-64 w-64 rounded-full bg-[radial-gradient(circle,var(--brand-ouro)_0%,transparent_70%)] opacity-30 blur-3xl"
+            className="pointer-events-none absolute -top-24 left-1/3 h-64 w-64 rounded-full bg-[radial-gradient(circle,var(--brand-ouro)_0%,transparent_70%)] opacity-25 blur-3xl"
           />
 
           <ol className="relative z-10 flex flex-col items-stretch gap-4 md:flex-row md:items-center md:justify-between md:gap-0">
@@ -63,7 +60,7 @@ export function FlowEngine() {
                 <Reveal delay={0.08 * index} className="w-full max-w-[11rem]">
                   <div
                     className={cn(
-                      "rounded-2xl border bg-carvao/80 px-4 py-5 text-center backdrop-blur-sm",
+                      "border bg-verde/80 px-4 py-5 text-center backdrop-blur-sm",
                       kindTone[node.kind],
                     )}
                   >
@@ -85,9 +82,7 @@ export function FlowEngine() {
                       className="block h-full w-full origin-top bg-gradient-to-b from-folha via-ouro to-terracota md:origin-left md:bg-gradient-to-r"
                       initial={reduceMotion ? false : { scaleY: 0, scaleX: 0 }}
                       whileInView={
-                        reduceMotion
-                          ? undefined
-                          : { scaleY: 1, scaleX: 1 }
+                        reduceMotion ? undefined : { scaleY: 1, scaleX: 1 }
                       }
                       viewport={{ once: true }}
                       transition={{
@@ -98,7 +93,7 @@ export function FlowEngine() {
                     />
                     {!reduceMotion ? (
                       <motion.span
-                        className="absolute h-2 w-2 rounded-full bg-ouro shadow-[0_0_12px_var(--brand-ouro)] md:top-1/2 md:left-0 md:-translate-y-1/2"
+                        className="absolute h-2 w-2 rounded-full bg-dourado md:top-1/2 md:left-0 md:-translate-y-1/2"
                         animate={{
                           top: ["0%", "100%"],
                           left: ["0%", "100%"],

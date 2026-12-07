@@ -7,7 +7,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <ThemeProvider>
       <a
         href="#conteudo-principal"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-ouro focus:px-3 focus:py-2 focus:text-carvao"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-dourado focus:px-3 focus:py-2 focus:text-verde"
       >
         Ir para o conteúdo
       </a>

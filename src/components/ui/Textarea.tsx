@@ -14,8 +14,8 @@ export function Textarea({ label, error, className, id, ...props }: TextareaProp
       <textarea
         id={inputId}
         className={cn(
-          "min-h-36 w-full resize-y rounded-2xl border border-border bg-background/70 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-ouro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
-          error && "border-terracota focus-visible:ring-terracota/40",
+          "min-h-36 w-full resize-y rounded-sm border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-verde focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25",
+          error && "border-red-500 focus-visible:ring-red-500/30",
           className,
         )}
         aria-invalid={Boolean(error)}
@@ -23,7 +23,7 @@ export function Textarea({ label, error, className, id, ...props }: TextareaProp
         {...props}
       />
       {error ? (
-        <span id={`${inputId}-error`} className="text-xs text-terracota" role="alert">
+        <span id={`${inputId}-error`} className="text-xs text-red-600" role="alert">
           {error}
         </span>
       ) : null}

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { cn } from "@/lib/utils";
 
 type RevealProps = {
   children: React.ReactNode;
@@ -9,26 +8,43 @@ type RevealProps = {
   delay?: number;
   y?: number;
   as?: "div" | "li" | "article";
+  /** emerge = sobe do capim; glow = acende com o fio */
+  variant?: "emerge" | "glow";
 };
 
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 24,
+  y = 36,
   as = "div",
+  variant = "emerge",
 }: RevealProps) {
   const reduceMotion = useReducedMotion();
   const Tag = motion[as];
 
+  const initial =
+    reduceMotion
+      ? false
+      : variant === "glow"
+        ? { opacity: 0.2, y: 12 }
+        : { opacity: 0, y };
+
+  const animate =
+    reduceMotion
+      ? undefined
+      : variant === "glow"
+        ? { opacity: 1, y: 0 }
+        : { opacity: 1, y: 0 };
+
   return (
     <Tag
-      className={cn(className)}
-      initial={reduceMotion ? false : { opacity: 0, y }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
+      className={className}
+      initial={initial}
+      whileInView={animate}
+      viewport={{ once: true, margin: "-12% 0px" }}
       transition={{
-        duration: 0.55,
+        duration: variant === "glow" ? 0.7 : 0.65,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}
