@@ -24,7 +24,7 @@ export const portfolioItems: PortfolioItem[] = [
     title: "Site institucional de alto impacto",
     category: "Sites",
     description:
-      "Presença digital com narrativa de marca, performance e conversão — do hero ao formulário.",
+      "Presença digital com narrativa de marca, performance e conversão, do hero ao formulário.",
     status: "placeholder",
     icon: "sites",
   },

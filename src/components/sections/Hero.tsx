@@ -34,7 +34,7 @@ export function Hero() {
             id="hero-title"
             className="font-display text-display font-extrabold text-[#12372a]"
           >
-            <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+            <span className="inline-block overflow-hidden pt-[0.12em] pr-[0.08em] pb-[0.14em] -mt-[0.12em] align-bottom">
               <motion.span
                 className="inline-block"
                 initial={reduceMotion ? false : { y: "110%" }}

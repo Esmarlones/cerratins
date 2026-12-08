@@ -11,7 +11,7 @@ export const testimonials: Testimonial[] = [
   {
     id: "t1",
     quote:
-      "Com o MandatoX a gente saiu do improviso. Demandas, agenda e equipe ficaram no mesmo lugar — o gabinete ganhou ritmo de verdade.",
+      "Com o MandatoX a gente saiu do improviso. Demandas, agenda e equipe ficaram no mesmo lugar. O gabinete ganhou ritmo de verdade.",
     author: "Camila Ferreira",
     role: "Coordenadora de Gabinete",
     company: "Mandato Tocantins",
@@ -41,5 +41,5 @@ export const testimonialsSection = {
   id: "depoimentos",
   eyebrow: "08 · Confiança",
   title: "Quem já caminha com a gente",
-  lead: "Relatos de clientes e parceiros no Tocantins — e além.",
+  lead: "Relatos de clientes e parceiros no Tocantins e além.",
 } as const;

@@ -4,9 +4,9 @@ export const siteConfig = {
   legalName: "Cerratins Tecnologia",
   slogan: "Tecnologia que nasce no Cerrado",
   tagline:
-    "Software, automação, IA e produtos digitais — do Tocantins para o que o seu negócio precisa agora.",
+    "Software, automação, IA e produtos digitais, do Tocantins para o que o seu negócio precisa agora.",
   description:
-    "Cerratins Tecnologia é a empresa de tecnologia do Tocantins. Desenvolvemos sistemas, automações, inteligência artificial, sites, conteúdos digitais e capacitação — com inovação aplicada e identidade do Cerrado.",
+    "Cerratins Tecnologia é a empresa de tecnologia do Tocantins. Desenvolvemos sistemas, automações, inteligência artificial, sites, conteúdos digitais e capacitação, com inovação aplicada e identidade do Cerrado.",
   locale: "pt_BR",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://cerratins.com.br",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contato@cerratins.com.br",

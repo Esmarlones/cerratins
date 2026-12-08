@@ -18,7 +18,7 @@ export function buildMetadata({
 }: BuildMetadataInput = {}): Metadata {
   const fullTitle = title
     ? `${title} | ${siteConfig.shortName}`
-    : `${siteConfig.name} — ${siteConfig.slogan}`;
+    : `${siteConfig.name} | ${siteConfig.slogan}`;
 
   const url = absoluteUrl(path);
 

@@ -87,7 +87,7 @@ export function Logo({
         "inline-flex max-w-full items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className,
       )}
-      aria-label={`${siteConfig.name} — início`}
+      aria-label={`${siteConfig.name}, início`}
     >
       <Image
         src={src}

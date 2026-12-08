@@ -234,7 +234,7 @@
 
   .text-display {
     font-size: clamp(3.25rem, 11vw, 8rem);
-    line-height: 0.88;
+    line-height: 0.94;
     letter-spacing: -0.05em;
   }
 

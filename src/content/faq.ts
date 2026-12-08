@@ -9,7 +9,7 @@ export const faqItems: FaqItem[] = [
     id: "faq-1",
     question: "A Cerratins é só uma agência de sites?",
     answer:
-      "Não. Somos uma empresa de tecnologia: desenvolvemos sistemas, automações, soluções com IA, sites, conteúdos digitais e capacitação. Site é uma frente — não a única.",
+      "Não. Somos uma empresa de tecnologia: desenvolvemos sistemas, automações, soluções com IA, sites, conteúdos digitais e capacitação. Site é uma frente, não a única.",
   },
   {
     id: "faq-2",
@@ -21,7 +21,7 @@ export const faqItems: FaqItem[] = [
     id: "faq-3",
     question: "Vocês trabalham com inteligência artificial?",
     answer:
-      "Sim — de forma aplicada: assistentes internos, chatbots, análise de documentos, geração assistida de conteúdo e agentes que disparam ações no seu processo. Sempre com escopo, privacidade e métrica de resultado.",
+      "Sim, de forma aplicada: assistentes internos, chatbots, análise de documentos, geração assistida de conteúdo e agentes que disparam ações no seu processo. Sempre com escopo, privacidade e métrica de resultado.",
   },
   {
     id: "faq-4",
@@ -33,7 +33,7 @@ export const faqItems: FaqItem[] = [
     id: "faq-5",
     question: "Como funciona o orçamento?",
     answer:
-      "Começamos com uma conversa para entender processo, sistemas atuais e prioridades. Em seguida enviamos proposta objetiva — escopo, prazo e próximo passo — sem surpresa no meio do caminho.",
+      "Começamos com uma conversa para entender processo, sistemas atuais e prioridades. Em seguida enviamos proposta objetiva com escopo, prazo e próximo passo, sem surpresa no meio do caminho.",
   },
   {
     id: "faq-6",

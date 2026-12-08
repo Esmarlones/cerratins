@@ -16,7 +16,7 @@ export const flowNodes: FlowNode[] = [
     id: "ingestao",
     label: "Ingestão",
     kind: "process",
-    detail: "Dados entram limpos — APIs, filas e contexto no mesmo trilho.",
+    detail: "Dados entram limpos: APIs, filas e contexto no mesmo trilho.",
   },
   {
     id: "ia",
@@ -28,7 +28,7 @@ export const flowNodes: FlowNode[] = [
     id: "sistema",
     label: "Sistema",
     kind: "process",
-    detail: "A ação roda no software certo — ERP, app, CRM ou portal.",
+    detail: "A ação roda no software certo: ERP, app, CRM ou portal.",
   },
   {
     id: "resultado",
@@ -42,5 +42,5 @@ export const flowSection = {
   id: "fluxo",
   eyebrow: "Arquitetura viva",
   title: "Do sinal à ação",
-  lead: "Enquanto você rola, o circuito se completa — captura, decisão, execução e feedback.",
+  lead: "Enquanto você rola, o circuito se completa: captura, decisão, execução e feedback.",
 } as const;

@@ -14,13 +14,13 @@ export type Service = {
 export const servicesSection = {
   eyebrow: "Oferta",
   title: "O que construímos",
-  lead: "Seis frentes — do software à capacitação — com a mesma engenharia e a assinatura Cerratins.",
+  lead: "Seis frentes, do software à capacitação, com a mesma engenharia e a assinatura Cerratins.",
 } as const;
 
 export const servicesPage = {
   eyebrow: "Capacidades",
   title: "Engenharia de ponta a ponta",
-  lead: "Software, automação, IA, presença digital e formação — para operar, escalar e comunicar com clareza.",
+  lead: "Software, automação, IA, presença digital e formação para operar, escalar e comunicar com clareza.",
 } as const;
 
 export const services: Service[] = [
@@ -30,7 +30,7 @@ export const services: Service[] = [
     title: "Sistemas e software sob medida",
     shortTitle: "Sistemas",
     description:
-      "Plataformas web e mobile para gestão, operação e escala — com arquitetura pensada para crescer, integrar e evoluir sem recomeçar do zero.",
+      "Plataformas web e mobile para gestão, operação e escala, com arquitetura pensada para crescer, integrar e evoluir sem recomeçar do zero.",
     highlights: [
       "ERPs leves e portais internos",
       "Apps web e mobile",
@@ -41,7 +41,7 @@ export const services: Service[] = [
       "Base pronta para integrar e escalar",
       "Time operando sem gambiarra",
     ],
-    body: "Projetamos o núcleo do produto com APIs claras, papéis de acesso e módulos que dão para evoluir. Do ERP leve ao portal interno: o software nasce para a operação — não para a apresentação.",
+    body: "Projetamos o núcleo do produto com APIs claras, papéis de acesso e módulos que dão para evoluir. Do ERP leve ao portal interno: o software nasce para a operação, não para a apresentação.",
     href: "/servicos#sistemas",
     icon: "systems",
   },
@@ -51,7 +51,7 @@ export const services: Service[] = [
     title: "Automação e integrações",
     shortTitle: "Automação",
     description:
-      "Conectamos ferramentas, eliminamos retrabalho e orquestramos fluxos: do WhatsApp ao ERP, do formulário ao CRM — processo rodando sem depender de planilha.",
+      "Conectamos ferramentas, eliminamos retrabalho e orquestramos fluxos: do WhatsApp ao ERP, do formulário ao CRM: processo rodando sem depender de planilha.",
     highlights: [
       "RPA e fluxos operacionais",
       "Integrações entre sistemas e APIs",
@@ -72,7 +72,7 @@ export const services: Service[] = [
     title: "Inteligência artificial aplicada",
     shortTitle: "IA",
     description:
-      "IA no negócio de verdade: assistentes, análise de documentos, atendimento, geração de conteúdo e copilots internos — com segurança e mensuração de resultado.",
+      "IA no negócio de verdade: assistentes, análise de documentos, atendimento, geração de conteúdo e copilots internos, com segurança e mensuração de resultado.",
     highlights: [
       "Assistentes e chatbots sob medida",
       "Automação com LLMs e agentes",
@@ -93,7 +93,7 @@ export const services: Service[] = [
     title: "Sites e produtos digitais",
     shortTitle: "Sites",
     description:
-      "Presença digital com performance, SEO e conversão: institucionais, landings, e-commerce e experiências que carregam a cara da marca — e carregam rápido.",
+      "Presença digital com performance, SEO e conversão: institucionais, landings, e-commerce e experiências que carregam a cara da marca e carregam rápido.",
     highlights: [
       "Institucionais e landing pages",
       "E-commerce e catálogos",
@@ -104,7 +104,7 @@ export const services: Service[] = [
       "SEO e conversão no mesmo produto",
       "Marca com cara de tecnologia",
     ],
-    body: "Construímos experiências institucionais e comerciais com performance de produto. Hero, narrativa, prova e conversão — medidos, não só bonitos.",
+    body: "Construímos experiências institucionais e comerciais com performance de produto. Hero, narrativa, prova e conversão: medidos, não só bonitos.",
     href: "/servicos#sites",
     icon: "sites",
   },
@@ -114,7 +114,7 @@ export const services: Service[] = [
     title: "Conteúdos e posicionamento digital",
     shortTitle: "Conteúdos",
     description:
-      "Narrativa, vídeo e distribuição para marcas de tecnologia e negócios regionais que precisam aparecer com clareza — do roteiro à publicação.",
+      "Narrativa, vídeo e distribuição para marcas de tecnologia e negócios regionais que precisam aparecer com clareza, do roteiro à publicação.",
     highlights: [
       "Estratégia editorial e copy",
       "Produção audiovisual",
@@ -135,7 +135,7 @@ export const services: Service[] = [
     title: "Capacitação em tecnologia",
     shortTitle: "Cursos",
     description:
-      "Formação prática em IA, automação, criação de sites e desenvolvimento — para times e profissionais que querem usar a ferramenta, não só ouvir falar.",
+      "Formação prática em IA, automação, criação de sites e desenvolvimento para times e profissionais que querem usar a ferramenta, não só ouvir falar.",
     highlights: [
       "IA e automação no dia a dia",
       "Sites e sistemas do zero",

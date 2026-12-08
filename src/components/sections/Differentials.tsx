@@ -14,7 +14,7 @@ export function Differentials() {
               <SectionHeading
                 eyebrow="Diferenciais"
                 title="Por que a Cerratins"
-                lead="Inovação aplicada, engenharia séria e parceria depois do go-live — com raiz no Cerrado."
+                lead="Inovação aplicada, engenharia séria e parceria depois do go-live, com raiz no Cerrado."
                 titleId="differentials-title"
                 large
               />

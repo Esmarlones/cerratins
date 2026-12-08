@@ -9,7 +9,7 @@ export const differentials: Differential[] = [
     id: "inovacao",
     title: "Inovação aplicada ao negócio",
     description:
-      "Automação, IA e software moderno entram quando resolvem operação — custo, tempo, escala ou experiência. Sem teatro de inovação.",
+      "Automação, IA e software moderno entram quando resolvem operação: custo, tempo, escala ou experiência. Sem teatro de inovação.",
   },
   {
     id: "engenharia",
@@ -27,6 +27,6 @@ export const differentials: Differential[] = [
     id: "parceria",
     title: "Parceria técnica e humana",
     description:
-      "Traduzimos decisão técnica em impacto de negócio. Você entende o porquê — e acompanha o resultado depois do go-live.",
+      "Traduzimos decisão técnica em impacto de negócio. Você entende o porquê e acompanha o resultado depois do go-live.",
   },
 ];

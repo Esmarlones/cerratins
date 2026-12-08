@@ -28,7 +28,7 @@ export const brands: Brand[] = [
     name: "eixo",
     tagline: "TV Digital do Tocantins",
     description:
-      "Canal digital com olhar local — conteúdo, presença e distribuição para o Tocantins.",
+      "Canal digital com olhar local: conteúdo, presença e distribuição para o Tocantins.",
     logo: "/brands/eixo-tv.jpeg",
     panel: "#000b38",
     href: "https://www.eixotocantins.com.br",
@@ -59,7 +59,7 @@ export const brands: Brand[] = [
     name: "Debugando Ideias",
     tagline: "Podcast",
     description:
-      "Conversas sobre tecnologia, criação e negócios — ideias em aberto, sem enrolação.",
+      "Conversas sobre tecnologia, criação e negócios: ideias em aberto, sem enrolação.",
     logo: "/brands/debugando-ideias.jpeg",
     panel: "#0c0b2a",
     logoSize: "xl",
@@ -70,7 +70,7 @@ export const brands: Brand[] = [
     name: "Mão No Trampo",
     tagline: "Do papo à entrega",
     description:
-      "Marca prática para quem quer colocar a mão na massa — serviços, rotina e resultado.",
+      "Marca prática para quem quer colocar a mão na massa: serviços, rotina e resultado.",
     logo: "/brands/mao-no-trampo.jpeg",
     panel: "#ffffff",
     logoSize: "2xl",
@@ -81,5 +81,5 @@ export const brandsSection = {
   id: "marcas",
   eyebrow: "Ecossistema",
   title: "Marcas que nascem na Cerratins",
-  lead: "Produtos, mídia e cultura sob a mesma engenharia — prova além do projeto pontual.",
+  lead: "Produtos, mídia e cultura sob a mesma engenharia: prova além do projeto pontual.",
 } as const;

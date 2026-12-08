@@ -12,7 +12,7 @@ export const capabilities: Capability[] = [
     label: "Operação",
     prompt: "Como eliminar planilha e retrabalho no atendimento?",
     response:
-      "Mapeamos o fluxo atual, conectamos WhatsApp, CRM e ERP e orquestramos filas, status e alertas. O time deixa de copiar dado — e passa a decidir com o processo já rodando.",
+      "Mapeamos o fluxo atual, conectamos WhatsApp, CRM e ERP e orquestramos filas, status e alertas. O time deixa de copiar dado e passa a decidir com o processo já rodando.",
     tags: ["Automação", "Integrações", "WhatsApp"],
   },
   {
@@ -36,7 +36,7 @@ export const capabilities: Capability[] = [
     label: "Presença",
     prompt: "Como a marca digital acompanha a tecnologia que entregamos?",
     response:
-      "Site e narrativa com a mesma precisão do software: performance, SEO e conversão. A Cerratins assina produto e presença — sem visual genérico de template.",
+      "Site e narrativa com a mesma precisão do software: performance, SEO e conversão. A Cerratins assina produto e presença, sem visual genérico de template.",
     tags: ["Sites", "Conversão", "Marca"],
   },
 ];
@@ -45,5 +45,5 @@ export const capabilitySection = {
   id: "laboratorio",
   eyebrow: "04 · Laboratório",
   title: "Pergunte. Veja como pensamos",
-  lead: "Escolha um cenário real — mostramos a resposta de engenharia que levamos para a mesa.",
+  lead: "Escolha um cenário real e mostramos a resposta de engenharia que levamos para a mesa.",
 } as const;

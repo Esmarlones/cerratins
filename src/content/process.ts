@@ -18,7 +18,7 @@ export const processSteps: ProcessStep[] = [
     step: "02",
     title: "Arquitetura e desenho",
     description:
-      "Definimos stack, integrações, fluxos e experiência. Você valida o mapa — APIs, automações, IA e interface — antes da construção acelerar.",
+      "Definimos stack, integrações, fluxos e experiência. Você valida o mapa (APIs, automações, IA e interface) antes da construção acelerar.",
   },
   {
     id: "construcao",

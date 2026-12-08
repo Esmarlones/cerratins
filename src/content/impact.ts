@@ -41,5 +41,5 @@ export const impactSection = {
   id: "impacto",
   eyebrow: "Prova",
   title: "Resultado que a operação sente",
-  lead: "Números e efeitos que a tecnologia precisa entregar — antes do discurso.",
+  lead: "Números e efeitos que a tecnologia precisa entregar, antes do discurso.",
 } as const;

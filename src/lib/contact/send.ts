@@ -241,7 +241,7 @@ async function notifyWebhook(payload: ContactInput) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         content: [
-          "**Novo contato — Cerratins**",
+          "**Novo contato: Cerratins**",
           `**Nome:** ${payload.name}`,
           `**E-mail:** ${payload.email}`,
           `**Telefone:** ${payload.phone || "—"}`,

@@ -17,7 +17,7 @@ export function Process() {
           <SectionHeading
             eyebrow="Método"
             title="Do diagnóstico ao go-live"
-            lead="Quatro etapas com entregas visíveis — a mesma disciplina em software, automação e IA."
+            lead="Quatro etapas com entregas visíveis. A mesma disciplina em software, automação e IA."
             titleId="process-title"
             large
           />

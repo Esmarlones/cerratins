@@ -114,7 +114,7 @@ export function AboutPage() {
               Ecossistema sob a mesma engenharia
             </h2>
             <p className="mt-5 max-w-2xl text-muted-foreground">
-              Marcas e produtos que nascem na Cerratins — prova de que construímos além do
+              Marcas e produtos que nascem na Cerratins: prova de que construímos além do
               projeto pontual.
             </p>
           </Reveal>

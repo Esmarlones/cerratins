@@ -2,7 +2,7 @@ export const contactContent = {
   id: "contato",
   eyebrow: "Contato",
   title: "Vamos desenhar o próximo passo",
-  lead: "Sistema, automação, IA, site ou capacitação — conte o desafio. Respondemos com diagnóstico claro.",
+  lead: "Sistema, automação, IA, site ou capacitação: conte o desafio. Respondemos com diagnóstico claro.",
   form: {
     nameLabel: "Nome",
     namePlaceholder: "Seu nome",
