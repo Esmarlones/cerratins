@@ -5,7 +5,7 @@ export const alt = `Serviços | ${siteConfig.shortName}`;
 export const size = ogSize;
 export const contentType = ogContentType;
 
-export default function Image() {
+export default async function Image() {
   return createOgImage({
     title: "O que construímos",
     subtitle: "Sistemas, automação, IA, sites e capacitação.",

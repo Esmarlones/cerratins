@@ -5,7 +5,7 @@ export const alt = `Sobre | ${siteConfig.shortName}`;
 export const size = ogSize;
 export const contentType = ogContentType;
 
-export default function Image() {
+export default async function Image() {
   return createOgImage({
     title: "Tecnologia do Cerrado",
     subtitle: "Empresa de tecnologia do Tocantins, com engenharia e identidade próprias.",

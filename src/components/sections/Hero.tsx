@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { heroContent } from "@/content/hero";
 import { Button } from "@/components/ui/Button";
@@ -30,28 +31,37 @@ export function Hero() {
             {heroContent.eyebrow}
           </motion.p>
 
-          <h1
-            id="hero-title"
-            className="font-display text-display font-extrabold text-[#12372a]"
-          >
-            <span className="inline-block overflow-hidden pt-[0.12em] pr-[0.08em] pb-[0.14em] -mt-[0.12em] align-bottom">
+          <h1 id="hero-title" className="max-w-[min(100%,42rem)]">
+            <span className="sr-only">{heroContent.brand}</span>
+            <span
+              aria-hidden
+              className="inline-block overflow-hidden align-bottom"
+            >
               <motion.span
                 className="inline-block"
-                initial={reduceMotion ? false : { y: "110%" }}
-                animate={{ y: "0%" }}
+                initial={reduceMotion ? false : { y: "110%", opacity: 0.2 }}
+                animate={{ y: "0%", opacity: 1 }}
                 transition={{ duration: 1.05, delay: 0.55, ease }}
               >
-                {heroContent.brand}
+                <Image
+                  src="/brand/wordmark-color.svg"
+                  alt=""
+                  width={1090}
+                  height={200}
+                  priority
+                  unoptimized
+                  className="h-auto w-[min(92%,28rem)] sm:w-[min(100%,34rem)] lg:w-[min(100%,38rem)]"
+                />
               </motion.span>
             </span>
           </h1>
 
-          <div className="mt-6 max-w-xl overflow-hidden">
+          <div className="mt-7 max-w-xl overflow-hidden sm:mt-8">
             <motion.p
               initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
               animate={{ y: "0%", opacity: 1 }}
               transition={{ duration: 0.85, delay: 0.85, ease }}
-              className="font-display text-[clamp(1.4rem,3vw,2.15rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-balance text-[#12372a]"
+              className="font-display text-[clamp(1.45rem,3.2vw,2.25rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-balance text-[#12372a]"
             >
               {heroContent.title}
             </motion.p>

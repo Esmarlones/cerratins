@@ -5,7 +5,7 @@ export const alt = `Contato | ${siteConfig.shortName}`;
 export const size = ogSize;
 export const contentType = ogContentType;
 
-export default function Image() {
+export default async function Image() {
   return createOgImage({
     title: "Vamos conversar",
     subtitle: "Conte o desafio. Respondemos com diagnóstico claro.",

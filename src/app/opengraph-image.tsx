@@ -5,10 +5,10 @@ export const alt = `${siteConfig.shortName}: ${siteConfig.slogan}`;
 export const size = ogSize;
 export const contentType = ogContentType;
 
-export default function Image() {
+export default async function Image() {
   return createOgImage({
-    title: siteConfig.shortName,
     subtitle: siteConfig.slogan,
     eyebrow: "Tocantins · Cerrado · Tecnologia",
+    brandWordmark: true,
   });
 }

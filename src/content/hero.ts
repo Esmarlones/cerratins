@@ -1,5 +1,5 @@
 export const heroContent = {
-  brand: "Cerratins",
+  brand: "cerratins",
   eyebrow: "Cerrado · Tocantins · Tecnologia",
   title: "Tecnologia que a operação sente.",
   subtitle:

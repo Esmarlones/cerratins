@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/content/site";
 import { ogContentType, ogSize } from "@/lib/og-size";
@@ -8,14 +10,26 @@ type OgImageInput = {
   title?: string;
   subtitle?: string;
   eyebrow?: string;
+  /** Usa o wordmark oficial no lugar do título tipográfico. */
+  brandWordmark?: boolean;
 };
 
+async function wordmarkDataUri() {
+  const file = await readFile(
+    join(process.cwd(), "public/brand/wordmark-cream.svg"),
+  );
+  return `data:image/svg+xml;base64,${file.toString("base64")}`;
+}
+
 /** Cartão visual para WhatsApp, LinkedIn, iMessage e redes. */
-export function createOgImage({
+export async function createOgImage({
   title = siteConfig.shortName,
   subtitle = siteConfig.slogan,
   eyebrow = "Tocantins · Cerrado · Tecnologia",
+  brandWordmark = false,
 }: OgImageInput = {}) {
+  const wordmarkSrc = brandWordmark ? await wordmarkDataUri() : null;
+
   return new ImageResponse(
     (
       <div
@@ -25,12 +39,12 @@ export function createOgImage({
           display: "flex",
           position: "relative",
           overflow: "hidden",
-          background: "linear-gradient(165deg, #16382C 0%, #0F241C 48%, #1A2E24 100%)",
+          background:
+            "linear-gradient(165deg, #16382C 0%, #0F241C 48%, #1A2E24 100%)",
           color: "#F6F1E7",
           fontFamily: "ui-sans-serif, system-ui, sans-serif",
         }}
       >
-        {/* Sol / halo */}
         <div
           style={{
             position: "absolute",
@@ -57,7 +71,6 @@ export function createOgImage({
           }}
         />
 
-        {/* Serra estilizada */}
         <div
           style={{
             position: "absolute",
@@ -107,7 +120,6 @@ export function createOgImage({
           }}
         />
 
-        {/* Conteúdo */}
         <div
           style={{
             position: "relative",
@@ -122,71 +134,46 @@ export function createOgImage({
           <div
             style={{
               display: "flex",
-              alignItems: "center",
-              gap: 18,
+              fontSize: 18,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              color: "rgba(246,241,231,0.62)",
             }}
           >
-            <div
-              style={{
-                width: 56,
-                height: 56,
-                borderRadius: 999,
-                border: "3px solid rgba(246,241,231,0.35)",
-                background:
-                  "linear-gradient(180deg, #FFC23D 0%, #EA5A1E 100%)",
-                display: "flex",
-              }}
-            />
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 4,
-              }}
-            >
-              <div
-                style={{
-                  fontSize: 28,
-                  fontWeight: 700,
-                  letterSpacing: "-0.03em",
-                  color: "#F6F1E7",
-                }}
-              >
-                {siteConfig.shortName}
-              </div>
-              <div
-                style={{
-                  fontSize: 18,
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  color: "rgba(246,241,231,0.62)",
-                }}
-              >
-                {eyebrow}
-              </div>
-            </div>
+            {eyebrow}
           </div>
 
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: 22,
-              maxWidth: 860,
-              marginBottom: 36,
+              gap: 28,
+              maxWidth: 920,
+              marginBottom: 28,
             }}
           >
-            <div
-              style={{
-                fontSize: title.length > 28 ? 64 : 76,
-                fontWeight: 800,
-                lineHeight: 1.02,
-                letterSpacing: "-0.045em",
-                color: "#F6F1E7",
-              }}
-            >
-              {title}
-            </div>
+            {wordmarkSrc ? (
+              <img
+                src={wordmarkSrc}
+                width={720}
+                height={132}
+                alt=""
+                style={{ width: 720, height: 132, objectFit: "contain" }}
+              />
+            ) : (
+              <div
+                style={{
+                  fontSize: title.length > 28 ? 64 : 76,
+                  fontWeight: 800,
+                  lineHeight: 1.02,
+                  letterSpacing: "-0.045em",
+                  color: "#F6F1E7",
+                  textTransform: "lowercase",
+                }}
+              >
+                {title}
+              </div>
+            )}
             <div
               style={{
                 fontSize: 30,
