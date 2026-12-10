@@ -8,17 +8,39 @@ type BuildMetadataInput = {
   description?: string;
   path?: string;
   noIndex?: boolean;
+  /** Texto curto para WhatsApp / redes (se omitido, usa description). */
+  shareDescription?: string;
 };
+
+function truncate(text: string, max: number) {
+  if (text.length <= max) return text;
+  return `${text.slice(0, max - 1).trimEnd()}…`;
+}
 
 export function buildMetadata({
   title,
   description = siteConfig.description,
   path = "/",
   noIndex = false,
+  shareDescription,
 }: BuildMetadataInput = {}): Metadata {
+  const isHome = !title;
   const fullTitle = title
     ? `${title} | ${siteConfig.shortName}`
     : `${siteConfig.name} | ${siteConfig.slogan}`;
+
+  /** Título mais curto e forte no card do WhatsApp. */
+  const shareTitle = title
+    ? `${title} · ${siteConfig.shortName}`
+    : `${siteConfig.shortName} · ${siteConfig.slogan}`;
+
+  const ogDescription = truncate(
+    shareDescription ??
+      (isHome
+        ? "Sistemas, automação e IA com engenharia clara. Tecnologia do Tocantins para o seu negócio."
+        : description),
+    160,
+  );
 
   const url = absoluteUrl(path);
 
@@ -30,6 +52,7 @@ export function buildMetadata({
     authors: [{ name: siteConfig.name }],
     creator: siteConfig.name,
     publisher: siteConfig.name,
+    category: "technology",
     keywords: [
       "Cerratins",
       "Tecnologia",
@@ -52,13 +75,14 @@ export function buildMetadata({
       locale: siteConfig.locale,
       url,
       siteName: siteConfig.name,
-      title: fullTitle,
-      description,
+      title: shareTitle,
+      description: ogDescription,
+      countryName: "Brasil",
     },
     twitter: {
       card: "summary_large_image",
-      title: fullTitle,
-      description,
+      title: shareTitle,
+      description: ogDescription,
     },
     robots: noIndex
       ? { index: false, follow: false }
@@ -76,6 +100,8 @@ export function organizationJsonLd() {
     email: siteConfig.email,
     slogan: siteConfig.slogan,
     description: siteConfig.description,
+    logo: absoluteUrl("/brand/simbolo-color.svg"),
+    image: absoluteUrl("/opengraph-image"),
     areaServed: {
       "@type": "AdministrativeArea",
       name: siteConfig.address.region,

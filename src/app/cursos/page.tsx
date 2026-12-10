@@ -6,6 +6,8 @@ export const metadata: Metadata = buildMetadata({
   title: "Cursos",
   description:
     "Cursos de IA, criação de sites, Claude e desenvolvimento de sistemas e apps. Área de cursos em breve.",
+  shareDescription:
+    "Trilhas práticas em IA, sites e sistemas. Capacitação Cerratins em breve.",
   path: "/cursos",
 });
 

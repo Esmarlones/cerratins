@@ -28,9 +28,18 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  ...buildMetadata(),
+  ...buildMetadata({
+    shareDescription:
+      "Sistemas, automação e IA com engenharia clara. Tecnologia do Tocantins para o seu negócio.",
+  }),
   icons: {
-    icon: "/brand/favicon.svg",
+    icon: [{ url: "/brand/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/brand/simbolo-color.svg" }],
+  },
+  appleWebApp: {
+    title: siteConfig.shortName,
+    capable: true,
+    statusBarStyle: "default",
   },
 };
 

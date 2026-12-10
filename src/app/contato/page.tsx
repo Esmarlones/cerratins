@@ -6,6 +6,8 @@ export const metadata: Metadata = buildMetadata({
   title: "Contato",
   description:
     "Fale com a Cerratins Tecnologia. Formulário, WhatsApp e e-mail para o próximo passo do seu projeto.",
+  shareDescription:
+    "Fale com a Cerratins. Conte o desafio e receba um próximo passo claro.",
   path: "/contato",
 });
 
