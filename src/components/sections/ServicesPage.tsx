@@ -59,7 +59,7 @@ export function ServicesPage() {
                       {service.body}
                     </p>
                     <Button
-                      href="/#contato"
+                      href="/contato"
                       variant="primary"
                       size="sm"
                       className="mt-8"
@@ -134,7 +134,7 @@ export function ServicesPage() {
             ))}
           </ol>
           <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Button href="/#contato" variant="primary" size="lg">
+            <Button href="/contato" variant="primary" size="lg">
               Solicitar diagnóstico
             </Button>
             <Link

@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/content/site";
+import { indexedPages } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.url;
-  const routes = ["", "/servicos", "/cursos", "/sobre", "/contato", "/blog"];
+  const now = new Date();
 
-  return routes.map((route) => ({
-    url: `${base}${route}`,
-    lastModified: "2026-11-19",
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.7,
+  return indexedPages.map((page) => ({
+    url: `${siteConfig.url}${page.path === "/" ? "" : page.path}`,
+    lastModified: now,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
   }));
 }

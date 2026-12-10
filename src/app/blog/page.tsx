@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ComingSoon } from "@/components/ui/ComingSoon";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata, pageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Blog",
@@ -11,9 +12,18 @@ export const metadata: Metadata = buildMetadata({
 
 export default function BlogPage() {
   return (
-    <ComingSoon
-      title="Blog"
-      description="Espaço reservado para artigos, bastidores e insights do ecossistema Cerratins. A rota já existe para a próxima fase."
-    />
+    <>
+      <JsonLd
+        data={pageJsonLd({
+          path: "/blog",
+          name: "Blog",
+          description: metadata.description as string,
+        })}
+      />
+      <ComingSoon
+        title="Blog"
+        description="Espaço reservado para artigos, bastidores e insights do ecossistema Cerratins. A rota já existe para a próxima fase."
+      />
+    </>
   );
 }

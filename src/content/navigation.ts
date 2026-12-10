@@ -8,7 +8,7 @@ export const mainNav: NavItem[] = [
   { label: "Serviços", href: "/servicos" },
   { label: "Marcas", href: "/#marcas" },
   { label: "Sobre", href: "/sobre" },
-  { label: "Contato", href: "/#contato" },
+  { label: "Contato", href: "/contato" },
 ];
 
 export const footerNav: NavItem[] = [
@@ -22,5 +22,5 @@ export const footerNav: NavItem[] = [
 
 export const headerCta = {
   label: "Falar conosco",
-  href: "/#contato",
+  href: "/contato",
 } as const;

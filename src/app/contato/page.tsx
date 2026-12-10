@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/sections/Contact";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata, pageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contato",
@@ -13,8 +14,17 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ContatoPage() {
   return (
-    <div className="pt-16">
-      <Contact />
-    </div>
+    <>
+      <JsonLd
+        data={pageJsonLd({
+          path: "/contato",
+          name: "Contato",
+          description: metadata.description as string,
+        })}
+      />
+      <div className="pt-16">
+        <Contact />
+      </div>
+    </>
   );
 }

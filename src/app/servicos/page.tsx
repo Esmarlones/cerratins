@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ServicesPage } from "@/components/sections/ServicesPage";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata, pageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Serviços",
@@ -12,5 +13,16 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function ServicosRoute() {
-  return <ServicesPage />;
+  return (
+    <>
+      <JsonLd
+        data={pageJsonLd({
+          path: "/servicos",
+          name: "Serviços",
+          description: metadata.description as string,
+        })}
+      />
+      <ServicesPage />
+    </>
+  );
 }

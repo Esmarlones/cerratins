@@ -23,7 +23,7 @@ export function ComingSoon({ title, description }: ComingSoonProps) {
           {description}
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button href="/#contato" variant="primary">
+          <Button href="/contato" variant="primary">
             Fale com a gente
           </Button>
           <Button

@@ -3,7 +3,8 @@ import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { siteConfig } from "@/content/site";
-import { buildMetadata, organizationJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata, siteJsonLdGraph } from "@/lib/seo";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -66,8 +67,6 @@ const themeInitScript = `
 `;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const jsonLd = organizationJsonLd();
-
   return (
     <html
       lang="pt-BR"
@@ -75,13 +74,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${bricolage.variable} ${dmSans.variable} ${jetbrains.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
       <body className="flex min-h-full flex-col">
+        <JsonLd data={siteJsonLdGraph()} />
         <Script id="cerratins-theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>

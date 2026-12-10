@@ -150,7 +150,7 @@ export function AboutPage() {
               </h2>
               <p className="mt-4 max-w-xl text-areia/60">{aboutPage.ctaLead}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href="/#contato" variant="primary" size="lg">
+                <Button href="/contato" variant="primary" size="lg">
                   Fale com a gente
                 </Button>
                 <Button
