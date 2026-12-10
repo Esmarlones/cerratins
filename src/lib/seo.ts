@@ -24,7 +24,7 @@ export const indexedPages: IndexedPage[] = [
     path: "/servicos",
     name: "Serviços",
     description:
-      "Sistemas, automação, inteligência artificial, sites, conteúdos e capacitação da Cerratins.",
+      "Sistemas, automação, inteligência artificial, sites e conteúdos da Cerratins.",
     priority: 0.9,
     changeFrequency: "monthly",
   },
@@ -43,22 +43,6 @@ export const indexedPages: IndexedPage[] = [
       "Fale com a Cerratins. Formulário, WhatsApp e e-mail para o próximo passo.",
     priority: 0.8,
     changeFrequency: "monthly",
-  },
-  {
-    path: "/cursos",
-    name: "Cursos",
-    description:
-      "Capacitação em IA, sites e sistemas. Trilhas práticas da Cerratins.",
-    priority: 0.7,
-    changeFrequency: "monthly",
-  },
-  {
-    path: "/blog",
-    name: "Blog",
-    description:
-      "Conteúdos sobre tecnologia, IA e produtos digitais do ecossistema Cerratins.",
-    priority: 0.6,
-    changeFrequency: "weekly",
   },
 ];
 
@@ -123,7 +107,6 @@ export function buildMetadata({
       "integrações",
       "criação de sites",
       "marketing digital",
-      "cursos de IA",
       "Palmas",
       "Tocantins",
     ],

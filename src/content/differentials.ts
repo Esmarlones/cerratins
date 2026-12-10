@@ -21,7 +21,7 @@ export const differentials: Differential[] = [
     id: "ecossistema",
     title: "Ecossistema sob a mesma marca",
     description:
-      "Sistemas, mídia, cursos e produtos digitais na mesma casa. O que construímos para você pode conversar com o que já existe no grupo.",
+      "Sistemas, mídia e produtos digitais na mesma casa. O que construímos para você pode conversar com o que já existe no grupo.",
   },
   {
     id: "parceria",

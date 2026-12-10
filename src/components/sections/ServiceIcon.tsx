@@ -55,13 +55,6 @@ export function ServiceIcon({ name }: ServiceIconProps) {
           <path d="M14 5v4h4M8 13h8M8 17h5" />
         </svg>
       );
-    case "courses":
-      return (
-        <svg {...common}>
-          <path d="M3 7 12 3l9 4-9 4-9-4Z" />
-          <path d="M21 10v6M6 12.5V17c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" />
-        </svg>
-      );
     default:
       return null;
   }

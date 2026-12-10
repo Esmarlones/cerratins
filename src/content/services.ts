@@ -8,7 +8,7 @@ export type Service = {
   outcomes: string[];
   body: string;
   href: string;
-  icon: "systems" | "automation" | "ai" | "sites" | "content" | "courses";
+  icon: "systems" | "automation" | "ai" | "sites" | "content";
 };
 
 export const servicesSection = {
@@ -128,26 +128,5 @@ export const services: Service[] = [
     body: "Unimos roteiro, vídeo e distribuição para marcas que precisam soar modernas sem perder raiz. Conteúdo alinhado ao que o software e a operação realmente entregam.",
     href: "/servicos#conteudos",
     icon: "content",
-  },
-  {
-    id: "cursos",
-    slug: "cursos",
-    title: "Capacitação em tecnologia",
-    shortTitle: "Cursos",
-    description:
-      "Formação prática em IA, automação, criação de sites e desenvolvimento para times e profissionais que querem usar a ferramenta, não só ouvir falar.",
-    highlights: [
-      "IA e automação no dia a dia",
-      "Sites e sistemas do zero",
-      "Workshops para equipes",
-    ],
-    outcomes: [
-      "Time capacitado na ferramenta",
-      "Prática aplicável na semana seguinte",
-      "Menos medo de IA e automação",
-    ],
-    body: "Workshops e trilhas práticas: IA no dia a dia, automação de processos e construção de sites e sistemas. Formação que o time usa na segunda-feira.",
-    href: "/cursos",
-    icon: "courses",
   },
 ];
