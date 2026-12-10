@@ -101,7 +101,6 @@ export function buildMetadata({
   );
 
   const url = absoluteUrl(path);
-  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -145,9 +144,9 @@ export function buildMetadata({
       title: shareTitle,
       description: ogDescription,
     },
-    verification: googleVerification
-      ? { google: googleVerification }
-      : undefined,
+    verification: {
+      google: siteConfig.googleSiteVerification,
+    },
     robots: noIndex
       ? { index: false, follow: false }
       : {
