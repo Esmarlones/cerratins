@@ -36,6 +36,37 @@ function pickSrc(
   return "/brand/logo-horizontal-color.svg";
 }
 
+/** Luminância relativa 0–1 a partir de hex/rgb do --foreground; null se inválido */
+function foregroundLuminance(value: string): number | null {
+  let r = 0;
+  let g = 0;
+  let b = 0;
+  const hex = value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (hex) {
+    const h = hex[1];
+    const full =
+      h.length === 3
+        ? h
+            .split("")
+            .map((c) => c + c)
+            .join("")
+        : h;
+    const n = parseInt(full, 16);
+    r = (n >> 16) & 255;
+    g = (n >> 8) & 255;
+    b = n & 255;
+  } else {
+    const rgb = value.match(
+      /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i,
+    );
+    if (!rgb) return null;
+    r = Number(rgb[1]);
+    g = Number(rgb[2]);
+    b = Number(rgb[3]);
+  }
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+}
+
 export function Logo({
   className,
   variant = "horizontal",
@@ -44,22 +75,43 @@ export function Logo({
   priority = false,
 }: LogoProps) {
   const { theme } = useTheme();
-  const [uiScheme, setUiScheme] = useState<"light" | "dark">("light");
+  /** Superfície escura → mono branco (acompanha o texto do footer) */
+  const [surfaceDark, setSurfaceDark] = useState(theme === "dark");
 
   useEffect(() => {
     if (tone !== "phase") return;
+
     const read = () => {
-      const s = document.documentElement.dataset.uiScheme;
-      setUiScheme(s === "dark" ? "dark" : "light");
+      const scheme = document.documentElement.dataset.uiScheme;
+      if (scheme === "dark" || scheme === "light") {
+        setSurfaceDark(scheme === "dark");
+        return;
+      }
+      if (document.documentElement.classList.contains("dark")) {
+        setSurfaceDark(true);
+        return;
+      }
+      const fg = getComputedStyle(document.documentElement)
+        .getPropertyValue("--foreground")
+        .trim();
+      const lum = foregroundLuminance(fg);
+      if (lum !== null) {
+        setSurfaceDark(lum > 0.55);
+        return;
+      }
+      setSurfaceDark(theme === "dark");
     };
+
     read();
     const mo = new MutationObserver(read);
     mo.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-ui-scheme"],
+      attributeFilter: ["data-ui-scheme", "class", "style"],
     });
     return () => mo.disconnect();
-  }, [tone]);
+  }, [tone, theme]);
+
+  const surfaceIsDark = tone === "phase" ? surfaceDark : theme === "dark";
 
   const mode: "color" | "cream" | "negativo" =
     tone === "cream"
@@ -69,10 +121,10 @@ export function Logo({
         : tone === "dark"
           ? "negativo"
           : tone === "phase"
-            ? uiScheme === "dark"
+            ? surfaceIsDark
               ? "cream"
               : "color"
-            : theme === "dark"
+            : surfaceIsDark
               ? "cream"
               : "color";
 

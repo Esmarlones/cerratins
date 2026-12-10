@@ -163,6 +163,12 @@
     max-width: 100%;
   }
 
+  html.intro-active,
+  html.intro-active body {
+    overflow: hidden;
+    touch-action: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
