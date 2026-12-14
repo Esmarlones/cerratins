@@ -18,8 +18,6 @@ type Draft = {
   message: string;
 };
 
-const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-
 function buildWhatsAppFromDraft(draft: Draft) {
   const body = [
     `Olá! Vim pelo site da Cerratins.`,
@@ -39,62 +37,28 @@ function buildWhatsAppFromDraft(draft: Draft) {
 function validateDraft(draft: Draft): FieldErrors {
   const errors: FieldErrors = {};
   if (draft.name.trim().length < 2) errors.name = ["Informe seu nome"];
+  if (draft.name.trim().length > 120) errors.name = ["Nome muito longo"];
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) {
     errors.email = ["E-mail inválido"];
+  } else if (draft.email.trim().length > 160) {
+    errors.email = ["E-mail muito longo"];
   }
   const digits = draft.phone.replace(/\D/g, "");
   if (draft.phone.trim() && digits.length < 8) {
     errors.phone = ["Informe um telefone válido"];
+  } else if (draft.phone.trim().length > 30) {
+    errors.phone = ["Telefone muito longo"];
   }
   if (draft.subject.trim().length < 3) errors.subject = ["Informe o assunto"];
+  if (draft.subject.trim().length > 160) {
+    errors.subject = ["Assunto muito longo"];
+  }
   if (draft.message.trim().length < 10) {
     errors.message = ["Conte um pouco mais na mensagem"];
+  } else if (draft.message.trim().length > 4000) {
+    errors.message = ["Mensagem muito longa"];
   }
   return errors;
-}
-
-async function submitWeb3Forms(draft: Draft, company: string) {
-  // Honeypot
-  if (company) return { ok: true as const };
-
-  const response = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      access_key: web3formsKey,
-      subject: `[Site Cerratins] ${draft.subject}`,
-      name: draft.name,
-      email: draft.email,
-      phone: draft.phone || undefined,
-      message: [
-        `Nome: ${draft.name}`,
-        `E-mail: ${draft.email}`,
-        `Telefone: ${draft.phone || "—"}`,
-        `Assunto: ${draft.subject}`,
-        "",
-        draft.message,
-      ].join("\n"),
-      replyto: draft.email,
-      from_name: draft.name,
-    }),
-  });
-
-  const result = (await response.json().catch(() => null)) as {
-    success?: boolean;
-    message?: string;
-  } | null;
-
-  if (!response.ok || !result?.success) {
-    return {
-      ok: false as const,
-      error: result?.message || contactContent.form.errorText,
-    };
-  }
-
-  return { ok: true as const };
 }
 
 async function submitViaApi(payload: Record<string, FormDataEntryValue>) {
@@ -158,22 +122,11 @@ export function ContactForm() {
     }
 
     try {
-      if (web3formsKey) {
-        const result = await submitWeb3Forms(
-          nextDraft,
-          String(payload.company ?? ""),
-        );
-        if (!result.ok) {
-          setError(result.error);
-          return;
-        }
-      } else {
-        const { response, result } = await submitViaApi(payload);
-        if (!response.ok || !result.ok) {
-          setFieldErrors(result.fieldErrors ?? {});
-          setError(result.error ?? form.errorText);
-          return;
-        }
+      const { response, result } = await submitViaApi(payload);
+      if (!response.ok || !result.ok) {
+        setFieldErrors(result.fieldErrors ?? {});
+        setError(result.error ?? form.errorText);
+        return;
       }
 
       setSuccess(true);

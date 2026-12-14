@@ -40,7 +40,7 @@ export const contactSchema = z.object({
       .max(4000, "Mensagem muito longa"),
   ),
   /** Honeypot anti-spam — deve permanecer vazio */
-  company: optionalText.pipe(z.string()),
+  company: optionalText.pipe(z.string().max(120)),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

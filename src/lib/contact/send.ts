@@ -1,4 +1,5 @@
 import type { ContactInput } from "@/lib/contact/schema";
+import { sanitizeWebhookText } from "@/lib/contact/security";
 import type {
   ContactProvider,
   ContactResult,
@@ -121,9 +122,8 @@ const formsubmitProvider: ContactProvider = {
     }
 
     const siteUrl = (
-      options?.origin ||
       process.env.NEXT_PUBLIC_SITE_URL ||
-      "http://localhost:3000"
+      "https://cerratins.com.br"
     ).replace(/\/$/, "");
 
     const response = await fetch(
@@ -144,7 +144,6 @@ const formsubmitProvider: ContactProvider = {
           message: payload.message,
           _subject: `[Site Cerratins] ${payload.subject}`,
           _template: "table",
-          _captcha: "false",
           _replyto: payload.email,
         }),
       },
@@ -192,7 +191,9 @@ const formsubmitProvider: ContactProvider = {
 /** https://web3forms.com — chave grátis, e-mail de notificação no painel */
 const web3formsProvider: ContactProvider = {
   async send(payload) {
-    const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
+    const accessKey =
+      process.env.WEB3FORMS_ACCESS_KEY ||
+      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
       return {
         ok: false,
@@ -235,31 +236,38 @@ async function notifyWebhook(payload: ContactInput) {
   const url = process.env.NOTIFY_WEBHOOK_URL;
   if (!url) return;
 
+  const name = sanitizeWebhookText(payload.name);
+  const email = sanitizeWebhookText(payload.email);
+  const phone = sanitizeWebhookText(payload.phone || "—");
+  const subject = sanitizeWebhookText(payload.subject);
+  const message = sanitizeWebhookText(payload.message);
+
   try {
     await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        allowed_mentions: { parse: [] },
         content: [
           "**Novo contato: Cerratins**",
-          `**Nome:** ${payload.name}`,
-          `**E-mail:** ${payload.email}`,
-          `**Telefone:** ${payload.phone || "—"}`,
-          `**Assunto:** ${payload.subject}`,
+          `**Nome:** ${name}`,
+          `**E-mail:** ${email}`,
+          `**Telefone:** ${phone}`,
+          `**Assunto:** ${subject}`,
           "",
-          payload.message,
+          message,
         ].join("\n"),
         embeds: [
           {
-            title: payload.subject,
-            description: payload.message.slice(0, 1800),
+            title: subject.slice(0, 250),
+            description: message,
             color: 0xff9f0a,
             fields: [
-              { name: "Nome", value: payload.name, inline: true },
-              { name: "E-mail", value: payload.email, inline: true },
+              { name: "Nome", value: name.slice(0, 1024), inline: true },
+              { name: "E-mail", value: email.slice(0, 1024), inline: true },
               {
                 name: "Telefone",
-                value: payload.phone || "—",
+                value: phone.slice(0, 1024),
                 inline: true,
               },
             ],
@@ -275,7 +283,12 @@ async function notifyWebhook(payload: ContactInput) {
 function isConfigured(name: string) {
   if (name === "console") return true;
   if (name === "formsubmit") return Boolean(process.env.CONTACT_TO_EMAIL);
-  if (name === "web3forms") return Boolean(process.env.WEB3FORMS_ACCESS_KEY);
+  if (name === "web3forms") {
+    return Boolean(
+      process.env.WEB3FORMS_ACCESS_KEY ||
+        process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
+    );
+  }
   if (name === "resend") {
     return Boolean(
       process.env.RESEND_API_KEY &&

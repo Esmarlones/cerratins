@@ -1,9 +1,38 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/contact/schema";
+import {
+  checkContactRateLimit,
+  getClientIp,
+  isAllowedContactOrigin,
+} from "@/lib/contact/security";
 import { sendContactMessage } from "@/lib/contact/send";
 
 export async function POST(request: Request) {
   try {
+    if (!isAllowedContactOrigin(request)) {
+      return NextResponse.json(
+        { ok: false, error: "Origem não autorizada." },
+        { status: 403 },
+      );
+    }
+
+    const ip = getClientIp(request);
+    const limit = checkContactRateLimit(ip);
+    if (!limit.ok) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "Muitas tentativas. Aguarde alguns minutos e tente de novo.",
+        },
+        {
+          status: 429,
+          headers: limit.retryAfterSec
+            ? { "Retry-After": String(limit.retryAfterSec) }
+            : undefined,
+        },
+      );
+    }
+
     const body = await request.json();
     const parsed = contactSchema.safeParse(body);
 
